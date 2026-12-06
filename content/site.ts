@@ -41,11 +41,11 @@ export const site = {
 
     hero: {
         positioning:
-            'I really like connecting dots, and that means doing things across different spaces so there are more interesting lines to connect.',
+            'I like connecting dots, and that means working across different spaces so there are more interesting lines to connect.',
         intro: [
             'Right now those spaces are economics, global trade, applied artificial intelligence (AI), and scaling and infrastructure.',
             "Most days that looks like product management on the Hybrid Cloud team at the Royal Bank of Canada (RBC) in Toronto. Economist by training, and on the side the founder of World’s Edge Group, an economics consulting and AI advisory firm.",
-            'The line so far runs from Nigeria to Saskatoon, where I studied Economics at the University of Saskatchewan with First Class Honours and a Computer Science minor, then to Beijing for a research fellowship, and now Toronto.',
+            'The line so far runs from Nigeria to Saskatoon, where I studied Economics at the University of Saskatchewan with High Honours and a Computer Science minor, then to Beijing for a research fellowship, and now Toronto.',
         ],
         portrait: {
             // [CONFIRM] headshot: reusing the photo from the current site
@@ -62,7 +62,7 @@ export const site = {
             place: 'Toronto',
             dates: 'September 2026 to present',
             story: [
-                "Currently managing a few of the bank’s Kubernetes platforms, including OpenShift, Azure Kubernetes Service (AKS) and Amazon Elastic Kubernetes Service (EKS). It’s a lot of infrastructure as code (IaC), and on the rough days it’s mostly `kubectl rollout restart deployment/my-sanity`. Also figuring out where AI fits into how we build software.",
+                "Currently managing a few of the bank’s Kubernetes platforms, including OpenShift, Azure Kubernetes Service (AKS) and Amazon Elastic Kubernetes Service (EKS). Most of it is infrastructure as code (IaC), and I’m also figuring out where AI fits into how we build software.",
             ],
         },
         {
@@ -72,7 +72,7 @@ export const site = {
             place: null,
             dates: 'Summer 2025',
             story: [
-                "Built a patent-pending agentic AI platform, won $20,000 with the team, and had a lot of fun pitching it to RBC’s C-suite. Most of the summer was `crew.kickoff()` and hoping the agents agreed with each other.",
+                "Built a patent-pending agentic AI platform, won $20,000 with the team, and had a lot of fun pitching it to RBC’s C-suite. I was the first University of Saskatchewan student selected for the program.",
             ],
         },
         {
@@ -82,7 +82,7 @@ export const site = {
             place: null,
             dates: 'July 2024 to April 2025',
             story: [
-                "Helped the City with its strategy work: planning, research, mapping and a lot of stakeholder meetings. Also wrote a white paper on lining strategy up with the budget, borrowing ideas from Toronto, Vancouver, Edmonton and Calgary. Plenty of it lived in Excel, where `=XLOOKUP()` quietly did more strategy than anyone admits.",
+                "Helped the City with its strategy work: planning, research, mapping and a lot of stakeholder meetings. Also wrote a white paper on lining strategy up with the budget, borrowing ideas from Toronto, Vancouver, Edmonton and Calgary.",
                 // [ADD] any other City of Saskatoon deliverables
             ],
         },
@@ -106,14 +106,14 @@ export const site = {
                 body: [
                     'My thesis tests whether phone surveys measure food insecurity the same way face-to-face interviews do, using experimental data from the World Food Programme (WFP).',
                     'Dr. Sabine Liebenehm of the University of Saskatchewan supervised the thesis, and Dr. Alirah Weyori of the WFP co-supervised it.',
-                    'At the Canadian Economics Association (CEA) 2026 Undergraduate Poster Competition, I presented the paper as one of ten undergraduates selected nationally.',
+                    'At the Canadian Economics Association (CEA) 2026 Undergraduate Poster Competition, I presented the paper as one of ten undergraduates selected nationally. It was my second year in a row at the conference.',
                 ],
             },
             {
                 id: 'assistant',
                 title: 'Research assistant and teaching assistant',
                 meta: 'University of Saskatchewan, 2025',
-                body: ["Spent 2025 as both a research assistant and a teaching assistant at the University of Saskatchewan. Research work is mostly cleaning data, which mostly means `df.dropna()` and a quiet apology to the dataset."],
+                body: ["Spent 2025 as both a research assistant and a teaching assistant at the University of Saskatchewan.", 'In 2025 I attended the CEA conference with my professors, who presented a paper I had worked on with them.'],
             },
         ] as Entry[],
         interests:
@@ -121,7 +121,7 @@ export const site = {
     },
 
     building: {
-        body: "World’s Edge Group is the economics consulting and AI advisory firm I founded. Its own website covers the firm’s work in more detail.",
+        body: "World’s Edge Group is the economics consulting and AI advisory firm I founded. Through it I publish a regular Economy Report and Technology Report, run market research built on interviews with executives, and help organizations put AI to work. The firm’s own website covers the client work in more detail.",
         link: { label: "Visit World’s Edge Group", href: 'https://worldsedgegroup.com' } as Link,
     },
 
@@ -142,13 +142,13 @@ export const site = {
             id: 'nigeria',
             title: 'Software engineer and community service team lead',
             meta: 'Nigeria, before university',
-            body: ['Spent two or three years in Nigeria before university, writing software and leading a community service team. Back then `git push --force` still felt like a reasonable life choice.'],
+            body: ['Before university I worked in Nigeria, writing software and leading a community service team.'],
         },
     ] as Entry[],
 
     education: {
         degree: 'Bachelor of Arts (Honours) in Economics',
-        details: 'First Class Honours, with a minor in Computer Science',
+        details: 'High Honours, with a minor in Computer Science',
         school: 'University of Saskatchewan',
     },
 
