@@ -16,9 +16,11 @@ interface NavbarProps {
   toggleSimulation?: () => void;
   setSimulationPreview?: (active: boolean) => void;
   variant?: 'default' | 'blog';
+  /** Show the Canada / United States switch used by The Grocery Gap. Blog pages without regional data turn it off. */
+  showRegion?: boolean;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ simulationMode, toggleSimulation, setSimulationPreview, variant = 'default' }) => {
+const Navbar: React.FC<NavbarProps> = ({ simulationMode, toggleSimulation, setSimulationPreview, variant = 'default', showRegion = true }) => {
   const { theme, toggleTheme } = useTheme();
   const { scrollDirection, isScrolled } = useScrollDirection();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -58,9 +60,9 @@ const Navbar: React.FC<NavbarProps> = ({ simulationMode, toggleSimulation, setSi
             <Link href="/blog" className="hidden md:flex items-center gap-2 text-sm font-bold font-mono uppercase tracking-widest hover:text-pop transition-colors text-ink dark:text-cream">
               <span>←</span> Index
             </Link>
-            <div className="hidden md:block scale-90 origin-right">
+            {showRegion && <div className="hidden md:block scale-90 origin-right">
               <RegionToggle className="!static !shadow-none !border-ink/20 dark:!border-white/20 !bg-transparent hover:!bg-black/5" />
-            </div>
+            </div>}
           </div>
         ) : (
           /* Standard Desktop Links */
@@ -199,7 +201,7 @@ const Navbar: React.FC<NavbarProps> = ({ simulationMode, toggleSimulation, setSi
                 </motion.a>
 
                 {/* Mobile Region Toggle (Blog Mode Only) */}
-                {variant === 'blog' && (
+                {variant === 'blog' && showRegion && (
                   <div className="mb-8">
                     <RegionToggle className="!static !w-full justify-center !border-ink/20 dark:!border-white/20 !bg-transparent" />
                   </div>

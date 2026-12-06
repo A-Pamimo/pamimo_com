@@ -1,0 +1,324 @@
+/* Shared layout for every section of "Two Million More". */
+
+.section {
+    padding: 6rem 1.5rem;
+    border-bottom: var(--tm-border);
+    background: var(--tm-bg);
+    color: var(--tm-ink);
+    position: relative;
+}
+
+.inner {
+    max-width: var(--tm-max);
+    margin: 0 auto;
+}
+
+.header {
+    max-width: var(--tm-prose);
+    margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-family: var(--tm-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--tm-ink);
+    color: var(--tm-bg);
+    padding: 4px 8px;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem !important;
+}
+
+.prose {
+    max-width: var(--tm-prose);
+    font-size: 1.075rem;
+    line-height: 1.72;
+}
+
+.prose p {
+    margin: 0 0 1.15rem;
+}
+
+.prose p:last-child {
+    margin-bottom: 0;
+}
+
+.prose strong {
+    font-weight: 700;
+}
+
+.prose + .figure,
+.figure + .prose {
+    margin-top: 2.5rem;
+}
+
+/* Figures sit in a card with the brutalist border and hard shadow */
+.figure {
+    background: var(--tm-card);
+    border: var(--tm-border);
+    box-shadow: var(--tm-shadow);
+    padding: 1.5rem;
+}
+
+.figHead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.figTitle {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.figSub {
+    font-size: 0.85rem;
+    color: var(--tm-muted);
+    margin-top: 0.2rem;
+}
+
+.figNote {
+    font-size: 0.8rem;
+    color: var(--tm-muted);
+    margin-top: 1rem;
+    line-height: 1.5;
+}
+
+/* Segmented buttons */
+.seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding: 0 1px 1px 0;
+}
+
+.segBtn {
+    font-family: var(--tm-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.8rem;
+    background: transparent;
+    color: var(--tm-ink);
+    border: var(--tm-border-thin);
+    margin: 0 -1px -1px 0;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+    min-height: 40px;
+}
+
+.segBtn:hover {
+    background: var(--tm-navy-soft);
+}
+
+.segBtn[aria-pressed="true"] {
+    background: var(--tm-ink);
+    color: var(--tm-bg);
+}
+
+.segBtn:focus-visible,
+.bigBtn:focus-visible,
+.choice:focus-visible {
+    outline: 3px solid var(--tm-navy);
+    outline-offset: 2px;
+}
+
+.controlLabel {
+    font-family: var(--tm-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tm-muted);
+    margin-bottom: 0.4rem;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.readout {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--tm-rule);
+}
+
+/* Big call-to-action button, same hard-shadow language as the Grocery Gap */
+.bigBtn {
+    font-family: var(--tm-font-sans);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 1rem 1.6rem;
+    background: var(--tm-ink);
+    color: var(--tm-bg);
+    border: var(--tm-border);
+    box-shadow: var(--tm-shadow);
+    cursor: pointer;
+    transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.bigBtn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--tm-shadow-hover);
+}
+
+.bigBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.ghostBtn {
+    font-family: var(--tm-font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: none;
+    border: none;
+    color: var(--tm-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 0.5rem 0;
+}
+
+/* Choice cards used by the guess and the calculator */
+.choices {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.choice {
+    text-align: left;
+    background: var(--tm-card);
+    color: var(--tm-ink);
+    border: var(--tm-border);
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: transform 100ms ease, box-shadow 100ms ease, background 100ms ease;
+}
+
+.choice:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--tm-shadow);
+}
+
+.choice[aria-pressed="true"] {
+    background: var(--tm-ink);
+    color: var(--tm-bg);
+}
+
+.choiceSub {
+    display: block;
+    font-size: 0.82rem;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+}
+
+/* Stat cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.stat {
+    background: var(--tm-card);
+    border: var(--tm-border-thin);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.statNumber {
+    font-family: var(--tm-font-mono);
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.statSource {
+    font-family: var(--tm-font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tm-muted);
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.gain {
+    color: var(--tm-navy);
+}
+
+.loss {
+    color: var(--tm-maroon);
+}
+
+.twoCol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 860px) {
+    .section {
+        padding: 4rem 1.1rem;
+    }
+
+    .controls,
+    .stats,
+    .twoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .twoCol {
+        gap: 2rem;
+    }
+
+    .figure {
+        padding: 1rem;
+        box-shadow: 3px 3px 0 0 var(--tm-ink);
+    }
+}

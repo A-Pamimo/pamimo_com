@@ -43,6 +43,19 @@ export default function BlogIndex() {
         });
     }
 
+    // Add the Two Million More interactive essay if not in MDX
+    if (!blogPosts.some(p => p.id === 'two-million-more')) {
+        blogPosts.unshift({
+            id: 'two-million-more',
+            title: 'Two Million More',
+            description: "Who paid for Canada's population surge, and what would have changed it. An interactive model with a personal calculator.",
+            date: '2026-12-06',
+            readTime: '12 MIN READ',
+            href: '/blog/two-million-more',
+            tags: ['ECONOMICS', 'HOUSING', 'INTERACTIVE']
+        });
+    }
+
     return <BlogIndexClient posts={blogPosts} />;
 }
 

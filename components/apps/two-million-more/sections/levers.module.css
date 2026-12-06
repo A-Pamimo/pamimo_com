@@ -1,0 +1,99 @@
+.mini {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--tm-rule);
+}
+
+.mini > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.miniNum {
+    font-family: var(--tm-font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.miniLab {
+    font-size: 0.8rem;
+    color: var(--tm-muted);
+}
+
+.sliderHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.sliderVal {
+    font-family: var(--tm-font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--tm-navy);
+}
+
+.sliderWrap {
+    position: relative;
+    padding-top: 1.6rem;
+    margin: 0.5rem 0 2rem;
+}
+
+.bandMark {
+    position: absolute;
+    top: 0;
+    bottom: 1.3rem;
+    background: var(--tm-navy-soft);
+    border-left: 1px dashed var(--tm-navy);
+    border-right: 1px dashed var(--tm-navy);
+    pointer-events: none;
+}
+
+.bandMark span {
+    position: absolute;
+    top: 0.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-family: var(--tm-font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tm-navy);
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    accent-color: var(--tm-navy);
+    height: 30px;
+    margin: 0;
+    display: block;
+}
+
+.ends {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--tm-font-mono);
+    font-size: 0.7rem;
+    color: var(--tm-muted);
+}
+
+@media (max-width: 560px) {
+    .mini {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .mini > div {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.6rem;
+    }
+}

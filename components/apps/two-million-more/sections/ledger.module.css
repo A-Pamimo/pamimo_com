@@ -1,0 +1,258 @@
+.calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.steps {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 1rem;
+    animation: rise 250ms ease-out;
+}
+
+.stepNum {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tm-ink);
+    color: var(--tm-bg);
+    font-family: var(--tm-font-mono);
+    font-weight: 700;
+}
+
+.stepBody {
+    min-width: 0;
+}
+
+.stepTitle {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+}
+
+.pair {
+    grid-template-columns: 1fr 1fr;
+}
+
+.yearRow {
+    display: flex;
+    align-items: stretch;
+    border: var(--tm-border);
+    width: fit-content;
+    background: var(--tm-card);
+}
+
+.yearInput {
+    font-family: var(--tm-font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    width: 6.5rem;
+    text-align: center;
+    border: none;
+    border-left: var(--tm-border-thin);
+    border-right: var(--tm-border-thin);
+    background: transparent;
+    color: var(--tm-ink);
+    padding: 0.3rem 0;
+    -moz-appearance: textfield;
+}
+
+.yearInput::-webkit-outer-spin-button,
+.yearInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.nudge {
+    width: 3rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: transparent;
+    color: var(--tm-ink);
+    border: none;
+    cursor: pointer;
+}
+
+.nudge:hover {
+    background: var(--tm-navy-soft);
+}
+
+.range {
+    width: 100%;
+    margin-top: 1rem;
+    accent-color: var(--tm-navy);
+    height: 28px;
+}
+
+.rangeEnds {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--tm-font-mono);
+    font-size: 0.7rem;
+    color: var(--tm-muted);
+}
+
+.go {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    padding-left: 3.4rem;
+}
+
+.privacy {
+    font-family: var(--tm-font-mono);
+    font-size: 0.68rem;
+    color: var(--tm-muted);
+    margin: 0;
+}
+
+.result {
+    position: sticky;
+    top: 6rem;
+}
+
+.placeholder {
+    border: 2px dashed var(--tm-rule);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--tm-muted);
+}
+
+.placeholder p {
+    margin: 0.5rem 0 0;
+}
+
+.phNum {
+    font-family: var(--tm-font-mono);
+    font-size: 3.5rem;
+    font-weight: 700;
+    opacity: 0.35;
+}
+
+.card {
+    background: var(--tm-card);
+    border: var(--tm-border);
+    box-shadow: var(--tm-shadow);
+    padding: 1.6rem;
+    animation: rise 300ms ease-out;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.card p {
+    margin: 0 0 1rem;
+}
+
+.cardLabel {
+    font-family: var(--tm-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tm-muted);
+    margin-bottom: 0.5rem;
+}
+
+.cardHead {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.big {
+    font-family: var(--tm-font-mono);
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.sub {
+    font-size: 0.95rem;
+}
+
+.levers {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--tm-rule);
+    display: grid;
+    gap: 0.9rem;
+}
+
+.leversHead {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+.leverRow {
+    min-width: 0;
+}
+
+.altLine {
+    font-size: 1rem;
+    line-height: 1.55;
+    background: var(--tm-navy-soft);
+    padding: 0.75rem 0.9rem;
+}
+
+.altLine strong {
+    font-family: var(--tm-font-mono);
+}
+
+.cardFoot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .calc {
+        grid-template-columns: 1fr;
+    }
+
+    .result {
+        position: static;
+    }
+
+    .go {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .pair {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1.2rem;
+    }
+}

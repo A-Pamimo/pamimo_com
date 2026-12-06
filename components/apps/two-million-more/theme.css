@@ -1,0 +1,78 @@
+/* Scoped theme for "Two Million More". Same family as The Grocery Gap
+   (cream, ink, hard borders), with research navy and maroon in place of orange. */
+.tm-theme {
+    --tm-bg: #F2F0E9;
+    --tm-ink: #121212;
+    --tm-card: #FFFFFF;
+    --tm-muted: #5c5c5c;
+    --tm-rule: rgba(18, 18, 18, 0.14);
+
+    /* Data colours: navy for gains and the actual path, maroon for losses */
+    --tm-navy: #1f3a68;
+    --tm-maroon: #8c1c2b;
+    --tm-grey: #6b6b6b;
+    --tm-light: #c9c6bc;
+    --tm-navy-soft: rgba(31, 58, 104, 0.10);
+    --tm-maroon-soft: rgba(140, 28, 43, 0.08);
+
+    --tm-font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+    --tm-font-mono: var(--font-mono), ui-monospace, monospace;
+
+    --tm-border: 2px solid var(--tm-ink);
+    --tm-border-thin: 1px solid var(--tm-ink);
+    --tm-shadow: 4px 4px 0 0 var(--tm-ink);
+    --tm-shadow-hover: 6px 6px 0 0 var(--tm-ink);
+    --tm-max: 1120px;
+    --tm-prose: 680px;
+
+    font-family: var(--tm-font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--tm-ink);
+    background-color: var(--tm-bg);
+    min-height: 100vh;
+}
+
+html.dark .tm-theme,
+.dark .tm-theme {
+    --tm-bg: #1A1A1A;
+    --tm-ink: #F2F0E9;
+    --tm-card: #121212;
+    --tm-muted: #a8a59c;
+    --tm-rule: rgba(242, 240, 233, 0.16);
+
+    --tm-navy: #8db1ee;
+    --tm-maroon: #ee8590;
+    --tm-grey: #7d7d7d;
+    --tm-light: #4a4a4a;
+    --tm-navy-soft: rgba(141, 177, 238, 0.14);
+    --tm-maroon-soft: rgba(238, 133, 144, 0.12);
+
+    --tm-shadow: 4px 4px 0 0 rgba(242, 240, 233, 0.3);
+    --tm-shadow-hover: 6px 6px 0 0 rgba(242, 240, 233, 0.3);
+}
+
+.tm-theme h1,
+.tm-theme h2,
+.tm-theme h3,
+.tm-theme h4 {
+    font-family: var(--tm-font-sans);
+    color: var(--tm-ink);
+    margin: 0;
+}
+
+.tm-theme a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.tm-theme a:hover {
+    color: var(--tm-navy);
+}
+
+.tm-theme ::selection {
+    background: var(--tm-navy);
+    color: #fff;
+}
