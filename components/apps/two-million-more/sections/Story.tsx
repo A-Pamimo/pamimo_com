@@ -20,21 +20,26 @@ export function Surge() {
         <section id="tm-surge" className={s.section} aria-labelledby="tm-surge-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <h2 id="tm-surge-h" className={s.title}>Two million more people</h2>
+                    <h2 id="tm-surge-h" className={s.title}>The surge</h2>
                 </div>
                 <div className={s.prose}>
                     <p>
-                        Between 1995 and 2015, Canada&rsquo;s population grew by about 1 percent a year. Then it sped up. By July 2026
-                        the country had about {gap.toFixed(1)} million more people than the old pace would have produced. Most of the
-                        difference was temporary residents, meaning international students, temporary foreign workers and asylum
-                        claimants. Permanent immigration, the part that governments set yearly targets for, stayed close to its earlier
-                        trend.
+                        For twenty years before 2015, Canada&rsquo;s population grew by about 1 percent a year, at a pace set mostly by
+                        permanent immigration that governments plan years in advance. After 2015 that pace broke. The number of temporary
+                        residents, which no annual target governed until 2025, more than tripled, from about 830,000 in 2015 to nearly 3
+                        million at its peak in late 2024. In 2023 alone the population grew 3.2 percent, the fastest rate since 1957.
+                    </p>
+                    <p>
+                        By July 2026 the country had about {gap.toFixed(1)} million more people than its old pace would have produced.
+                        Permanent immigration, the part governments announce targets for each autumn, stayed close to its earlier trend.
+                        This was a surge in temporary residents, and that distinction matters later, because people who expect to leave
+                        and people who expect to stay affect the economy in different ways.
                     </p>
                 </div>
                 <figure className={s.figure} style={{ marginTop: '2.5rem' }}>
                     <div className={s.figHead}>
                         <div>
-                            <div className={s.figTitle}>Canada&rsquo;s population and its 1995 to 2015 pace</div>
+                            <div className={s.figTitle}>Chart 1. Canada&rsquo;s population and its 1995 to 2015 pace</div>
                             <div className={s.figSub}>Millions of people on 1 July. Hover or tap the chart to read a year.</div>
                         </div>
                     </div>
@@ -59,10 +64,11 @@ export function Surge() {
                 </figure>
                 <div className={s.prose} style={{ marginTop: '2.5rem' }}>
                     <p>
-                        Whether that growth made Canadians better or worse off has no single answer, because it depends on who you are.
-                        So I built a model of the Canadian economy that follows every age group from 2015 onward and ran it twice. The
-                        first run has the people who actually arrived, and the second holds population to its earlier pace. Comparing the
-                        two shows how the economy changed, and it also shows who carried the change.
+                        Whether that growth left Canadians better or worse off has no single answer, because it depends on who you are. So
+                        I ran the model twice from 2015. The first run has the people who actually arrived, and the second keeps growth at
+                        its earlier pace, with permanent immigration close to where it really was. The difference between the two runs is
+                        the effect of the surge, traced separately for every age group, for owners and renters, and for people with and
+                        without a university degree.
                     </p>
                 </div>
             </div>
@@ -93,25 +99,30 @@ export function Rents() {
         <section id="tm-rents" className={s.section} aria-labelledby="tm-rents-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <h2 id="tm-rents-h" className={s.title}>Rents took the hit</h2>
+                    <h2 id="tm-rents-h" className={s.title}>Rents</h2>
                 </div>
                 <div className={s.prose}>
                     <p>
-                        The largest difference between the two runs is in housing. More people competing for roughly the same number of
-                        homes pushed rents in 2024 {`about ${Math.round(peak.actual)} percent above where they would otherwise have been.`}{' '}
-                        House prices rose much less, by about 4 percent, because a house price is a bet on the future and buyers expect
-                        construction to catch up eventually. Renters do not get to wait for that, since they pay today&rsquo;s rent today.
+                        The clearest difference between the two runs shows up in rent. More people competing for roughly the same number of
+                        homes pushed real rents in 2024 {`about ${Math.round(peak.actual)} percent above where they would otherwise have been.`}{' '}
+                        House prices rose far less, by about 4 percent, and the distance between those two numbers is the hinge of
+                        everything that follows.
                     </p>
                     <p>
-                        That also makes the outcome something that could have been changed. The chart adds two alternatives in which
-                        exactly the same people arrive, but homes are built to meet them. In one, building follows the pace of
-                        Canada&rsquo;s most responsive cities, and in the other it keeps up.
+                        The reason is that a house price is a bet on the future. Buyers expected construction to catch up eventually, so
+                        prices rose only modestly. A rent, by contrast, is a payment for this year, and renters cannot wait for the
+                        building industry to catch up. The cost of the surge therefore arrived first, and fell hardest, on the people who
+                        rent.
+                    </p>
+                    <p>
+                        None of this was fixed by the number of people. Chart 2 adds two paths in which exactly the same people arrive,
+                        but homes are built for them, one at the pace of Canada&rsquo;s most responsive cities and one that keeps up.
                     </p>
                 </div>
                 <figure className={s.figure} style={{ marginTop: '2.5rem' }}>
                     <div className={s.figHead}>
                         <div>
-                            <div className={s.figTitle}>Real rent compared with the slower-growth path</div>
+                            <div className={s.figTitle}>Chart 2. Real rent compared with the slower-growth path</div>
                             <div className={s.figSub}>Percent difference. Choose a building path to compare it with what happened.</div>
                         </div>
                         <div className={s.seg} role="group" aria-label="Building path">
@@ -143,11 +154,15 @@ export function Rents() {
                 </figure>
                 <div className={s.prose} style={{ marginTop: '2.5rem' }}>
                     <p>
-                        Even with homes built in time, rents rise about {Math.round(peak.in_time)} percent at the 2024 peak. Homes take
-                        a year to build, and the 2023 to 2024 inflow was larger than any building industry could absorb in a single year.
-                        After that peak, though, rents settle back close to where they would have been.
+                        Even with homes built in time, rents rise about {`${Math.round(peak.in_time)} percent`} at the 2024 peak, because the
+                        inflow in 2023 and 2024 was larger than any building industry could absorb in a single year. After that peak,
+                        though, rents settle back close to where they would have been. The squeeze that renters felt was mostly a matter of
+                        construction, not a law of population.
                     </p>
                 </div>
+                <blockquote className={s.pull}>
+                    <p>The cost of the surge arrived first, and fell hardest, on the people who rent.</p>
+                </blockquote>
             </div>
         </section>
     );
@@ -159,29 +174,35 @@ export function Winners() {
         <section id="tm-winners" className={s.section} aria-labelledby="tm-winners-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <h2 id="tm-winners-h" className={s.title}>Who gained and who lost</h2>
+                    <h2 id="tm-winners-h" className={s.title}>Who paid</h2>
                 </div>
                 <div className={s.twoCol}>
                     <div className={s.prose}>
                         <p>
-                            When rents rise faster than house prices, what matters most is whether you owned a home. On the actual path,
-                            someone who owned a home in 2015 comes out about {money(ACTUAL['owners in 2015']).slice(1)} ahead over their
-                            lifetime, because what they own went up in value. Someone who rented in 2015 comes out about{' '}
+                            Once rents rise faster than house prices, the most important fact about any household is whether it owned a
+                            home in 2015. Someone who did comes out about {money(ACTUAL['owners in 2015']).slice(1)} ahead over their
+                            lifetime, because what they own became more valuable. Someone who rented comes out about{' '}
                             {money(ACTUAL['renters in 2015']).slice(1)} behind, having paid the higher rents without owning anything that
                             rose with them.
                         </p>
                         <p>
-                            Canadians born from 1996 onward lose about {money(ACTUAL['born 1996-2040']).slice(1)} each. They enter
-                            adulthood facing higher rents, and lower taxes make up only part of the difference.
+                            Canadians born from 1996 onward lose about {money(ACTUAL['born 1996-2040']).slice(1)} each. They reach
+                            adulthood facing higher rents, and the lower taxes that a larger workforce brings make up only part of the
+                            difference. Immigrants who were already here in 2015 roughly break even, mainly because they compete most
+                            directly with newcomers for work.
                         </p>
                         <p>
                             Added up and valued in 2015, people living here at the time gain about ${ACTUAL.total_2015_residents_bn}{' '}
-                            billion in total, and Canadians born from 1996 to 2040 lose about ${Math.abs(ACTUAL.total_young_bn)} billion.
-                            Much of what homeowners gained was paid for by younger buyers and renters.
+                            billion, and Canadians born from 1996 to 2040 lose about ${Math.abs(ACTUAL.total_young_bn)} billion. That is a
+                            large transfer from renters and the young to people who already owned. No government chose it and no budget
+                            recorded it, which is one reason it rarely features in the argument about immigration numbers.
                         </p>
+                        <blockquote className={s.pull}>
+                            <p>No government chose this transfer, and no budget recorded it.</p>
+                        </blockquote>
                     </div>
                     <figure className={s.figure}>
-                        <div className={s.figTitle}>Lifetime change per person, actual path</div>
+                        <div className={s.figTitle}>Chart 3. Lifetime change per person, as it happened</div>
                         <div className={s.figSub} style={{ marginBottom: '1.25rem' }}>2017 dollars, compared with the slower-growth path</div>
                         <GroupBars bars={bars} limit={15000} />
                         <figcaption className={s.figNote}>

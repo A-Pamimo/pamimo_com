@@ -15,32 +15,43 @@ function jump(id: string) {
 export function Hero({ brief, onBrief }: { brief: boolean; onBrief: () => void }) {
     return (
         <section className={o.hero} aria-labelledby="tm-title">
-            <p className={o.kicker}>{brief ? 'The brief, a three minute read' : 'An interactive essay'}</p>
+            <p className={o.kicker}>{brief ? 'The brief, a three minute read' : 'Essay, with the model to explore'}</p>
             <h1 id="tm-title">Two Million More</h1>
             <p className={o.dek}>
                 {brief
                     ? 'The short version of who paid for Canada\u2019s population surge'
-                    : 'Who paid for Canada\u2019s population surge, and what would have changed it'}
+                    : 'Why the cost of Canada\u2019s population surge fell on renters and the young, and what would have changed it'}
             </p>
             <p className={o.byline}>Pamimo Akinjide, Toronto, December 2026</p>
 
-            <p>
-                Between 2016 and 2026, Canada added about {H.gap_2026_millions.toFixed(1)} million more people than its old pace of
-                growth would have produced. Most of them came as temporary residents: international students, temporary foreign
-                workers and asylum claimants. I built a model of the Canadian economy to work out who came out ahead from that
-                growth, and who ended up paying for it.
-            </p>
-
-            {!brief && (
-                <details className={o.tldr}>
-                    <summary>The short answer</summary>
-                    <p>
-                        Rents rose about {Math.round(H.rent_2024)} percent above where they would otherwise have been, and that one
-                        change sorted the country into winners and losers. People who owned a home in 2015 gained, while renters and
-                        younger Canadians lost. The number of people who came did not fix that outcome. Had homes been built in time to
-                        meet them, nearly everyone would have come out ahead.
+            {brief ? (
+                <p>
+                    Between 2016 and 2026, Canada added about {H.gap_2026_millions.toFixed(1)} million more people than its old pace of
+                    growth would have produced, most of them temporary residents. I built a model of the Canadian economy to work out
+                    who came out ahead from that growth and who paid for it. These are the main findings.
+                </p>
+            ) : (
+                <>
+                    <p className={o.dropcap}>
+                        In the ten years after 2015, Canada added about {H.gap_2026_millions.toFixed(1)} million more people than its old
+                        pace of growth would have produced. Most of them came as temporary residents: international students, temporary
+                        foreign workers and asylum claimants. The argument about what that did to the country has been loud ever since,
+                        and almost all of it has been about the number.
                     </p>
-                </details>
+                    <p>
+                        One side says the number was too high and points to rents. The other says it kept the economy growing and points
+                        to jobs that needed filling. Both treat the size of the inflow as the thing that decided the outcome. I wanted to
+                        test that, so I built a model of the Canadian economy and ran the decade twice, once with the people who actually
+                        came and once with growth held to its earlier pace.
+                    </p>
+                    <p>
+                        The model&rsquo;s answer is that the number mattered less than either side thinks. What decided who paid was whether
+                        homes were built for the people who came, and for the most part they were not. Rents rose about{' '}
+                        {`${Math.round(H.rent_2024)} percent`} above where they would otherwise have been, the cost landed on renters and
+                        younger Canadians, and people who already owned a home came out ahead. Had building kept pace, nearly everyone
+                        would have gained.
+                    </p>
+                </>
             )}
 
             <div className={`${s.stats} ${s.wide} ${o.heroStats}`}>
@@ -91,10 +102,10 @@ export function Guess() {
         <section className={s.section} aria-labelledby="tm-guess">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>Before you read on</div>
-                    <h2 id="tm-guess" className={s.title}>Make a guess</h2>
+                    <h2 id="tm-guess" className={s.title}>A guess before the evidence</h2>
                     <div className={s.prose}>
                         <p>
+                            Before going further, it is worth testing your own instinct, because most of us already hold a view on this.
                             The model sorts people who already lived in Canada into four groups. For each one, guess whether the surge
                             left them better or worse off over the rest of their lives, then check your answers against the model.
                         </p>

@@ -62,8 +62,9 @@ export function Levers() {
                     <h2 id="tm-levers-h" className={s.title}>What could have changed it</h2>
                     <div className={s.prose}>
                         <p>
-                            None of these outcomes was fixed by the number of people who came. Three things that governments can influence
-                            change them a great deal, and you can set each of them below.
+                            If the number of people did not decide the outcome, something else did. The model points to three things that
+                            governments can influence, and each of them changes the result a great deal. Set them below and watch the
+                            groups move.
                         </p>
                     </div>
                 </div>
@@ -74,7 +75,7 @@ export function Levers() {
                         <Control label="Business investment" value={c} labels={CAPITAL_LABELS} onChange={setC} />
                         <Control label="Arrivals" value={a} labels={ARRIVALS_LABELS} onChange={setA} />
                     </div>
-                    <div className={s.figTitle}>Lifetime change per person, by group</div>
+                    <div className={s.figTitle}>Chart 4. Lifetime change per person, by group</div>
                     <div className={s.figSub} style={{ marginBottom: '1.25rem' }}>
                         2017 dollars, compared with the slower-growth path.{moved ? ' Dashed outlines show what actually happened.' : ''}
                     </div>
@@ -95,20 +96,26 @@ export function Levers() {
 
                 <div className={s.prose} style={{ marginTop: '2.5rem' }}>
                     <p>
-                        Housing turns out to be the lever the others depend on. With homes built in time, renters and younger Canadians
-                        come out ahead, and most of the homeowners&rsquo; gain disappears, which shows how much of that gain came from
-                        scarcity. Business investment that keeps pace removes the short-run dip in income per person, and it matters
-                        most for immigrants who arrived before 2015, because they compete most directly with newcomers for work.
+                        Housing is the lever the others depend on. With homes built in time, renters and younger Canadians come out ahead
+                        of the slower path, and most of the homeowners&rsquo; gain disappears. That second result deserves attention,
+                        because it shows how much of the owners&rsquo; windfall came from scarcity rather than from anything they did.
                     </p>
                     <p>
-                        Bringing the same people in as permanent residents raises income per person in the long run. On its own, though,
-                        it makes the housing problem worse, since people who stay also need homes. With all three levers together, every
-                        group comes out ahead.
+                        Business investment matters for wages. If firms add equipment as fast as they add workers, the short dip in income
+                        per person goes away, and immigrants who arrived before 2015 stop losing ground to the newcomers they compete with
+                        most directly.
                     </p>
                     <p>
-                        The realistic version is more sobering. Even at the pace of Canada&rsquo;s most responsive cities, renters and
-                        younger Canadians only roughly break even when all three levers are pulled. The large gains need building to
-                        respond faster than anywhere in Canada has managed so far.
+                        The third lever is who comes, and on what terms. Bringing the same people in as permanent residents raises income
+                        per person over the long run, because permanent residents have more education on average and stay to use it. On
+                        its own, though, it makes the housing problem worse, since people who stay also need somewhere to live. With all
+                        three levers pulled together, every group comes out ahead.
+                    </p>
+                    <p>
+                        The realistic version is more sobering. Even at the building pace of Canada&rsquo;s most responsive cities, renters
+                        and younger Canadians only roughly break even with all three levers pulled. The large gains require housing to
+                        respond faster than anywhere in Canada has managed so far, which is a measure of how much the country has to
+                        change.
                     </p>
                 </div>
             </div>
@@ -142,7 +149,7 @@ export function Productivity() {
                     <h2 id="tm-prod-h" className={s.title}>Could productivity have made up the difference?</h2>
                     <div className={s.prose}>
                         <p>
-                            There is one more way the surge could have paid off. Bigger economies tend to make workers more productive,
+                            The strongest case for the surge is about productivity, and it deserves a fair hearing. Bigger economies tend to make workers more productive,
                             because people learn from each other and firms find better matches for the jobs they need filled. Research puts
                             the effect at 0.2 to 0.5 percent more productivity for every 10 percent more workers (Combes, Duranton and
                             Gobillon, 2008). The model&rsquo;s main run sets it to zero, so the slider lets you put it back.
@@ -186,9 +193,10 @@ export function Productivity() {
 
                 <div className={s.prose} style={{ marginTop: '2.5rem' }}>
                     <p>
-                        Younger Canadians break even at about 0.5 percent, the top of the research range. People who rented in 2015
-                        would need five to six times more than that, far beyond anything research supports. Productivity gains can soften
-                        the result for the young, but they cannot do the job that housing should have done.
+                        Younger Canadians break even at about 0.5 percent, the top of the research range. People who rented in 2015 would
+                        need five to six times more than that, far beyond anything research supports. So the optimistic case is real but
+                        limited. Productivity gains can soften the result for the young, but they cannot do the job that housing should
+                        have done.
                     </p>
                 </div>
             </div>

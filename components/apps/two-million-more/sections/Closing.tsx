@@ -13,8 +13,8 @@ export function LeftOut() {
                 </div>
                 <div className={s.prose}>
                     <p>
-                        None of this says that slower growth would have come without consequences. The slower path has costs of its own,
-                        and the model counts some of them. With fewer workers paying in, the tax rate needed to fund the same public
+                        None of this means that slower growth would have been free, and an honest account has to say what the slower
+                        path gives up. The model counts some of those costs. With fewer workers paying in, the tax rate needed to fund the same public
                         services is about 0.6 points higher, and the population ages faster. It is also not a Canada without immigration.
                         Permanent immigration stays close to what actually happened, and what the slower path removes is most of the
                         growth in temporary residents.
@@ -79,12 +79,53 @@ export function LeftOut() {
     );
 }
 
+export function Conclusion() {
+    return (
+        <section id="tm-means" className={s.section} aria-labelledby="tm-means-h">
+            <div className={s.inner}>
+                <div className={s.header}>
+                    <h2 id="tm-means-h" className={s.title}>What it means</h2>
+                </div>
+                <div className={s.prose}>
+                    <p>
+                        Ottawa has since changed course. It capped new study permits in January 2024, and in October of that year its
+                        immigration levels plan set targets for temporary residents for the first time, while cutting the target for new
+                        permanent residents in 2025 from 500,000 to 395,000. Those steps will slow population growth, and on this
+                        model&rsquo;s evidence slower growth will ease rents.
+                    </p>
+                    <p>
+                        They still treat the number of people as the problem, which is the same mistake the surge made from the other
+                        direction. For most of the last decade, growth and housing were managed as separate questions. Arrivals were
+                        decided in Ottawa, often by programs with no overall limit, while homes were left to municipal permitting systems
+                        that move over years. Cutting permanent residents is a particular worry, because in this model they are the part of
+                        the inflow that pays back over time.
+                    </p>
+                    <p>
+                        A country that wants to keep growing has to make those two decisions together. That points to three priorities.
+                        Population targets, temporary and permanent, should be set with housing completions in view. Building has to
+                        respond to demand within a few years rather than a decade, which is a question of zoning and permits as much as
+                        money. And where possible, the people who come should come on paths to permanence, because the gains from growth
+                        in this model come from people who stay and build careers here.
+                    </p>
+                </div>
+                <div className={s.prose}>
+                    <p>
+                        I have a personal stake in getting this right. I came to Canada in 2022, during the surge this essay measures,
+                        and the model does not count what I gained by coming. The people who arrived are not the cost in this story. The
+                        cost was a country that invited them without building the homes that they, and everyone already here, would need.
+                    </p>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 export function Trust() {
     return (
         <section id="tm-trust" className={s.section} aria-labelledby="tm-trust-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <h2 id="tm-trust-h" className={s.title}>How far to trust this</h2>
+                    <h2 id="tm-trust-h" className={s.title}>A note on method</h2>
                 </div>
                 <div className={s.twoCol}>
                     <div className={s.prose}>

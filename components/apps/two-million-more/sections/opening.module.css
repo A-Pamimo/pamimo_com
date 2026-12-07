@@ -243,3 +243,15 @@
         animation: none;
     }
 }
+
+/* A drop cap opens the essay, as in a magazine feature */
+.dropcap::first-letter {
+    float: left;
+    font-family: var(--tm-text);
+    font-weight: 600;
+    font-size: 3.55em;
+    line-height: 0.8;
+    padding: 0.1em 0.12em 0 0;
+    font-variant-numeric: lining-nums;
+    color: var(--tm-ink);
+}

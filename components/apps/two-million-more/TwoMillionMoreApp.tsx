@@ -6,25 +6,27 @@ import { ExecutiveBrief, Guess, Hero } from './sections/Opening';
 import { Rents, Surge, Winners } from './sections/Story';
 import Ledger from './sections/Ledger';
 import { Levers, Productivity } from './sections/Levers';
-import { Appendix, LeftOut, Trust } from './sections/Closing';
+import { Appendix, Conclusion, LeftOut, Trust } from './sections/Closing';
 
 const FULL: NavItem[] = [
     { id: 'tm-surge', label: 'The surge' },
     { id: 'tm-rents', label: 'Rents' },
-    { id: 'tm-winners', label: 'Who gained' },
+    { id: 'tm-winners', label: 'Who paid' },
     { id: 'tm-ledger', label: 'Your ledger' },
     { id: 'tm-levers', label: 'Levers' },
     { id: 'tm-productivity', label: 'Productivity' },
     { id: 'tm-leftout', label: 'Left out' },
-    { id: 'tm-trust', label: 'Confidence' },
+    { id: 'tm-means', label: 'What it means' },
+    { id: 'tm-trust', label: 'Method' },
     { id: 'tm-sources', label: 'Sources' },
 ];
 
 const BRIEF: NavItem[] = [
     { id: 'tm-findings', label: 'Five findings' },
-    { id: 'tm-winners', label: 'Who gained' },
+    { id: 'tm-winners', label: 'Who paid' },
     { id: 'tm-levers', label: 'Levers' },
     { id: 'tm-leftout', label: 'Left out' },
+    { id: 'tm-means', label: 'What it means' },
     { id: 'tm-sources', label: 'Sources' },
 ];
 
@@ -49,6 +51,7 @@ export default function TwoMillionMoreApp() {
                             <Winners />
                             <Levers />
                             <LeftOut />
+                            <Conclusion />
                         </>
                     ) : (
                         <>
@@ -60,6 +63,7 @@ export default function TwoMillionMoreApp() {
                             <Levers />
                             <Productivity />
                             <LeftOut />
+                            <Conclusion />
                             <Trust />
                         </>
                     )}

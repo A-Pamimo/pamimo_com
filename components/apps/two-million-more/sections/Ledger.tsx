@@ -81,11 +81,12 @@ export default function Ledger() {
         <section id="tm-ledger" className={s.section} aria-labelledby="tm-ledger-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <h2 id="tm-ledger-h" className={s.title}>Where do you land?</h2>
+                    <h2 id="tm-ledger-h" className={s.title}>Where you land</h2>
                     <div className={s.prose}>
                         <p>
-                            The group averages hide a lot. Answer four questions and the model will give you the result for someone like
-                            you, then let you see how it would have changed under different choices by governments.
+                            Averages are useful for an argument, but most readers care about their own case, and the averages hide a great
+                            deal of it. Answer four questions and the model will give you its result for someone like you. You can then change
+                            what governments did and watch your own number move.
                         </p>
                     </div>
                 </div>
