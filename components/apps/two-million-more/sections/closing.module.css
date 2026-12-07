@@ -1,85 +1,70 @@
 .checks {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 2.5rem;
-    border: var(--tm-border);
-    background: var(--tm-card);
+    margin-top: 2rem;
+    border-top: 1px solid var(--tm-ink);
+    border-bottom: 1px solid var(--tm-rule);
 }
 
 .checks > div {
-    padding: 1.2rem;
-    border-right: 1px solid var(--tm-rule);
+    padding: 1rem 1rem 1rem 0;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    font-size: 0.88rem;
+    gap: 0.3rem;
+    font-size: 0.95rem;
     line-height: 1.4;
 }
 
-.checks > div:last-child {
-    border-right: none;
+.checks > div + div {
+    padding-left: 1rem;
+    border-left: 1px solid var(--tm-rule);
 }
 
 .checkNum {
-    font-family: var(--tm-font-mono);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--tm-navy);
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.1;
 }
 
 .appendix {
-    padding: 3rem 1.5rem 5rem;
-    background: var(--tm-bg);
-    color: var(--tm-ink);
+    margin-top: var(--gap);
 }
 
 .box {
-    max-width: var(--tm-max);
-    margin: 0 auto;
-    background: var(--tm-card);
-    border: var(--tm-border);
-    box-shadow: var(--tm-shadow);
-    padding: 1.5rem;
+    border-top: 1px solid var(--tm-ink);
+    border-bottom: 1px solid var(--tm-rule);
 }
 
 .toggle {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.6rem;
     width: 100%;
     background: none;
     border: none;
-    padding: 0;
+    padding: 1rem 0;
     cursor: pointer;
-    font-family: var(--tm-font-mono);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--tm-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--tm-ink);
-}
-
-.toggle:hover {
-    color: var(--tm-navy);
+    text-align: left;
 }
 
 .toggleIcon {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--tm-ink);
-    color: var(--tm-bg);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
+    order: 2;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--ribbon);
 }
 
 .content {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px dashed var(--tm-rule);
-    font-size: 0.92rem;
+    padding: 0.25rem 0 1.5rem;
+    font-size: 1.02rem;
     line-height: 1.6;
 }
 
@@ -89,16 +74,12 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 1.75rem;
 }
 
 .colTitle {
-    font-family: var(--tm-font-mono);
-    font-size: 0.75rem !important;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem !important;
+    font-size: var(--step-0) !important;
+    margin-bottom: 0.6rem !important;
 }
 
 .list {
@@ -108,31 +89,27 @@
     gap: 0.5rem;
 }
 
+.list li::marker {
+    color: var(--ribbon);
+}
+
 .foot {
     margin-top: 1rem !important;
-    font-family: var(--tm-font-mono);
-    font-size: 0.75rem;
+    font-style: italic;
     color: var(--tm-muted);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 47.99rem) {
     .checks {
         grid-template-columns: 1fr 1fr;
     }
 
-    .checks > div:nth-child(2) {
-        border-right: none;
+    .checks > div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
     }
 
-    .checks > div:nth-child(-n + 2) {
-        border-bottom: 1px solid var(--tm-rule);
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .appendix {
-        padding: 2rem 1.1rem 4rem;
+    .checks > div:nth-child(n + 3) {
+        border-top: 1px solid var(--tm-rule);
     }
 }

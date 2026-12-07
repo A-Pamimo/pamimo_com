@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ArrowRight as Arrow } from '@/components/site/Icons';
 import s from '../tm.module.css';
 import o from './opening.module.css';
 import { ACTUAL, DATA, GROUPS, GroupKey, money } from '../data';
@@ -11,63 +12,63 @@ function jump(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-export function Hero({ brief }: { brief: boolean }) {
-    const [tldr, setTldr] = useState(false);
+export function Hero({ brief, onBrief }: { brief: boolean; onBrief: () => void }) {
     return (
-        <header className={o.hero}>
-            <div className={o.heroInner}>
-                <div className={s.eyebrow}>{brief ? 'The brief · 3 minute read' : 'Population economics · Interactive essay'}</div>
-                <h1 className={o.title}>
-                    Two Million More
-                    <span className={o.titleAccent}>
-                        {brief ? 'The short version of who paid for Canada’s population surge' : 'Who paid for Canada’s population surge, and what would have changed it'}
-                    </span>
-                </h1>
-                <p className={o.byline}>Pamimo Akinjide · Toronto · December 2026</p>
+        <section className={o.hero} aria-labelledby="tm-title">
+            <p className={o.kicker}>{brief ? 'The brief, a three minute read' : 'An interactive essay'}</p>
+            <h1 id="tm-title">Two Million More</h1>
+            <p className={o.dek}>
+                {brief
+                    ? 'The short version of who paid for Canada\u2019s population surge'
+                    : 'Who paid for Canada\u2019s population surge, and what would have changed it'}
+            </p>
+            <p className={o.byline}>Pamimo Akinjide, Toronto, December 2026</p>
 
-                {!brief && (
-                    <div className={o.tldr}>
-                        <button type="button" className={o.tldrBtn} onClick={() => setTldr(!tldr)} aria-expanded={tldr}>
-                            <span>The short answer</span>
-                            <span className={o.tldrSign}>{tldr ? '[−]' : '[+]'}</span>
-                        </button>
-                        {tldr && (
-                            <p className={o.tldrBody}>
-                                Rents rose about {Math.round(H.rent_2024)} percent above where they would otherwise have been, and that one
-                                change sorted the country into winners and losers. People who owned a home in 2015 gained, while renters and
-                                younger Canadians lost. The number of people who came did not fix that outcome. Had homes been built in time
-                                to meet them, nearly everyone would have come out ahead.
-                            </p>
-                        )}
-                    </div>
-                )}
+            <p>
+                Between 2016 and 2026, Canada added about {H.gap_2026_millions.toFixed(1)} million more people than its old pace of
+                growth would have produced. Most of them came as temporary residents: international students, temporary foreign
+                workers and asylum claimants. I built a model of the Canadian economy to work out who came out ahead from that
+                growth, and who ended up paying for it.
+            </p>
 
-                <p className={o.lede}>
-                    Between 2016 and 2026, Canada added about {H.gap_2026_millions.toFixed(1)} million more people than its old pace of
-                    growth would have produced. Most of them came as temporary residents: international students, temporary foreign
-                    workers and asylum claimants. I built a model of the Canadian economy to work out who came out ahead from that
-                    growth, and who ended up paying for it.
-                </p>
+            {!brief && (
+                <details className={o.tldr}>
+                    <summary>The short answer</summary>
+                    <p>
+                        Rents rose about {Math.round(H.rent_2024)} percent above where they would otherwise have been, and that one
+                        change sorted the country into winners and losers. People who owned a home in 2015 gained, while renters and
+                        younger Canadians lost. The number of people who came did not fix that outcome. Had homes been built in time to
+                        meet them, nearly everyone would have come out ahead.
+                    </p>
+                </details>
+            )}
 
-                <div className={s.stats}>
-                    <button type="button" className={`${s.stat} ${o.statBtn}`} onClick={() => jump('tm-surge')}>
-                        <span className={s.statNumber}>{H.gap_2026_millions.toFixed(1)}M</span>
-                        <span className={s.statLabel}>more people in 2026 than the 1995 to 2015 pace would have produced</span>
-                        <span className={o.statArrow} aria-hidden="true">See the surge &darr;</span>
-                    </button>
-                    <button type="button" className={`${s.stat} ${o.statBtn}`} onClick={() => jump('tm-rents')}>
-                        <span className={`${s.statNumber} ${s.loss}`}>+{H.rent_2024.toFixed(1)}%</span>
-                        <span className={s.statLabel}>higher real rents in 2024 than on the slower-growth path</span>
-                        <span className={o.statArrow} aria-hidden="true">See the rents &darr;</span>
-                    </button>
-                    <button type="button" className={`${s.stat} ${o.statBtn}`} onClick={() => jump('tm-ledger')}>
-                        <span className={`${s.statNumber} ${s.loss}`}>{money(ACTUAL['renters in 2015'])}</span>
-                        <span className={s.statLabel}>lifetime change for a typical person who rented in 2015</span>
-                        <span className={o.statArrow} aria-hidden="true">Work out yours &darr;</span>
-                    </button>
-                </div>
+            <div className={`${s.stats} ${s.wide} ${o.heroStats}`}>
+                <button type="button" className={`${s.stat} ${o.statBtn}`} onClick={() => jump('tm-surge')} disabled={brief}>
+                    <span className={s.statNumber}>{H.gap_2026_millions.toFixed(1)} million</span>
+                    <span className={s.statLabel}>more people in 2026 than the 1995 to 2015 pace would have produced</span>
+                </button>
+                <button type="button" className={`${s.stat} ${o.statBtn}`} onClick={() => jump('tm-rents')} disabled={brief}>
+                    <span className={`${s.statNumber} ${s.loss}`}>+{H.rent_2024.toFixed(1)}%</span>
+                    <span className={s.statLabel}>higher real rents in 2024 than on the slower-growth path</span>
+                </button>
+                <button type="button" className={`${s.stat} ${o.statBtn}`} onClick={() => jump(brief ? 'tm-winners' : 'tm-ledger')}>
+                    <span className={`${s.statNumber} ${s.loss}`}>{money(ACTUAL['renters in 2015'])}</span>
+                    <span className={s.statLabel}>lifetime change for a typical person who rented in 2015</span>
+                </button>
             </div>
-        </header>
+
+            <div className={o.links}>
+                {!brief && (
+                    <a href="#tm-ledger" className="link-accent" onClick={(e) => { e.preventDefault(); jump('tm-ledger'); }}>
+                        Work out your own result <Arrow />
+                    </a>
+                )}
+                <button type="button" className={`link-accent ${o.linkBtn}`} onClick={onBrief}>
+                    {brief ? 'Read the full essay' : 'Read the five-finding brief'} <Arrow />
+                </button>
+            </div>
+        </section>
     );
 }
 
@@ -119,12 +120,13 @@ export function Guess() {
                                             disabled={shown}
                                             onClick={() => setAnswers({ ...answers, [g.key]: a })}
                                         >
-                                            {a === 'ahead' ? 'Came out ahead' : 'Came out behind'}
+                                            {a === 'ahead' ? 'Ahead' : 'Behind'}
                                         </button>
                                     ))}
                                 </div>
                                 {shown && (
                                     <div className={o.guessReveal}>
+                                        <span className={o.verdict}>{mine === truth ? 'You called this one' : 'Not this one'}</span>
                                         <span className={`${o.guessNumber} ${v >= 0 ? s.gain : s.loss}`}>{money(v)}</span>
                                         <span className={o.guessWhy}>{WHY[g.key]}</span>
                                     </div>
@@ -155,7 +157,7 @@ export function Guess() {
 export function ExecutiveBrief() {
     const a = ACTUAL;
     return (
-        <section className={s.section} aria-labelledby="tm-brief">
+        <section id="tm-findings" className={s.section} aria-labelledby="tm-brief">
             <div className={s.inner}>
                 <div className={s.header}>
                     <div className={s.eyebrow}>Five findings</div>

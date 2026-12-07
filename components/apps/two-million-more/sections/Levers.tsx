@@ -59,7 +59,6 @@ export function Levers() {
         <section id="tm-levers" className={s.section} aria-labelledby="tm-levers-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>05 · Policy</div>
                     <h2 id="tm-levers-h" className={s.title}>What could have changed it</h2>
                     <div className={s.prose}>
                         <p>
@@ -140,7 +139,6 @@ export function Productivity() {
         <section id="tm-productivity" className={s.section} aria-labelledby="tm-prod-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>06 · The upside</div>
                     <h2 id="tm-prod-h" className={s.title}>Could productivity have made up the difference?</h2>
                     <div className={s.prose}>
                         <p>

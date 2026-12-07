@@ -1,16 +1,16 @@
 'use client';
 
 import TwoMillionMoreApp from '@/components/apps/two-million-more/TwoMillionMoreApp';
-import Navbar from '@/components/layout/Navbar';
+import ClockPalette from '@/components/site/ClockPalette';
 
-// Scoped theme for this essay only
+// The home page's design language (clock palette, type, header), then this essay's own pieces
+import '../../site.css';
 import '@/components/apps/two-million-more/theme.css';
 
 export default function TwoMillionMorePage() {
     return (
-        <div className="tm-theme min-h-screen">
-            <div className="h-20" />
-            <Navbar variant="blog" showRegion={false} />
+        <div className="site tm-theme" id="top">
+            <ClockPalette />
             <TwoMillionMoreApp />
         </div>
     );

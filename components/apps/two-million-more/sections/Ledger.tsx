@@ -81,7 +81,6 @@ export default function Ledger() {
         <section id="tm-ledger" className={s.section} aria-labelledby="tm-ledger-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>04 · Your ledger</div>
                     <h2 id="tm-ledger-h" className={s.title}>Where do you land?</h2>
                     <div className={s.prose}>
                         <p>

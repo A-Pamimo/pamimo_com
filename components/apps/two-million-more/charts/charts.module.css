@@ -20,13 +20,14 @@
 }
 
 .tick {
-    font-family: var(--tm-font-mono);
-    font-size: 11px;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 12px;
     fill: var(--tm-muted);
 }
 
 .annot {
-    font-family: var(--tm-font-sans);
+    font-family: var(--tm-display);
     font-size: 12px;
     font-weight: 600;
     fill: var(--tm-ink);
@@ -62,16 +63,17 @@
     position: absolute;
     pointer-events: none;
     background: var(--tm-card);
-    border: 1px solid var(--tm-ink);
-    box-shadow: 3px 3px 0 0 var(--tm-ink);
-    padding: 0.5rem 0.65rem;
-    font-size: 0.8rem;
+    border: 1px solid var(--tm-rule);
+    border-radius: 2px;
+    box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--tm-ink) 45%, transparent);
+    padding: 0.5rem 0.7rem;
+    font-size: 0.88rem;
     min-width: 170px;
     z-index: 5;
 }
 
 .tipHead {
-    font-family: var(--tm-font-mono);
+    font-family: var(--tm-display);
     font-weight: 700;
     margin-bottom: 0.25rem;
 }
@@ -94,7 +96,8 @@
 }
 
 .tipVal {
-    font-family: var(--tm-font-mono);
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
     font-weight: 700;
     color: var(--tm-ink);
 }
@@ -128,7 +131,8 @@
 }
 
 .barLabel {
-    font-size: 0.92rem;
+    font-family: var(--tm-display);
+    font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.25;
 }
@@ -152,7 +156,7 @@
     bottom: -4px;
     width: 1px;
     background: var(--tm-ink);
-    opacity: 0.6;
+    opacity: 0.5;
 }
 
 .barFill,
@@ -166,7 +170,7 @@
 .barGhost {
     top: 0;
     bottom: 0;
-    border: 1.5px dashed var(--tm-grey);
+    border: 1px dashed var(--tm-muted);
     background: transparent;
 }
 
@@ -179,7 +183,8 @@
 }
 
 .barValue {
-    font-family: var(--tm-font-mono);
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
     font-weight: 700;
     font-size: 0.95rem;
     text-align: right;
@@ -197,10 +202,9 @@
     display: grid;
     grid-template-columns: minmax(130px, 1.1fr) 1.2fr 1.2fr 84px;
     gap: 0 0.9rem;
-    font-family: var(--tm-font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--tm-display);
+    font-size: 0.8rem;
+    font-style: italic;
     color: var(--tm-muted);
 }
 

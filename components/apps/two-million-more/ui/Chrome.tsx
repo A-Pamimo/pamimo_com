@@ -1,35 +1,100 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import PAMark from '@/components/site/PAMark';
 import styles from './ui.module.css';
 
-/** Thin reading-progress bar along the top of the window. */
-export function ProgressBar() {
-    const [p, setP] = useState(0);
-    useEffect(() => {
-        const onScroll = () => {
-            const el = document.documentElement;
-            const max = el.scrollHeight - el.clientHeight;
-            setP(max > 0 ? el.scrollTop / max : 0);
-        };
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
-    return (
-        <div className={styles.progress} aria-hidden="true">
-            <div className={styles.progressBar} style={{ transform: `scaleX(${p})` }} />
-        </div>
-    );
+export interface NavItem {
+    id: string;
+    label: string;
 }
 
-/** Switch between the full essay and the short brief. */
-export function ModeToggle({ brief, onToggle }: { brief: boolean; onToggle: () => void }) {
+/**
+ * The home page's header, carrying this essay's chapters instead of the home page's.
+ * The PA mark goes home; the last item switches between the essay and the brief.
+ */
+export function EssayHeader({ items, brief, onToggle }: { items: NavItem[]; brief: boolean; onToggle: () => void }) {
+    const [current, setCurrent] = useState<string | null>(null);
+    const [open, setOpen] = useState(false);
+    const headerRef = useRef<HTMLElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const navRef = useRef<HTMLElement>(null);
+
+    const close = useCallback((refocus: boolean) => {
+        setOpen(false);
+        if (refocus) buttonRef.current?.focus();
+    }, []);
+
+    useEffect(() => {
+        if (!open) return;
+        navRef.current?.querySelector('a')?.focus();
+        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close(true);
+        const onPointer = (e: PointerEvent) => {
+            if (!headerRef.current?.contains(e.target as Node)) close(false);
+        };
+        document.addEventListener('keydown', onKey);
+        document.addEventListener('pointerdown', onPointer);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.removeEventListener('pointerdown', onPointer);
+        };
+    }, [open, close]);
+
+    // Underline the chapter being read
+    useEffect(() => {
+        const sections = items.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+        const io = new IntersectionObserver(
+            (entries) => {
+                const hit = entries.filter((e) => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top)[0];
+                if (hit) setCurrent(hit.target.id);
+            },
+            { rootMargin: '-30% 0px -60% 0px' },
+        );
+        sections.forEach((el) => io.observe(el));
+        return () => io.disconnect();
+    }, [items]);
+
     return (
-        <button type="button" onClick={onToggle} className={styles.mode} aria-pressed={brief}>
-            <span className={styles.modeDot} data-on={brief} />
-            {brief ? 'Read the full essay' : 'Short version: the brief'}
-        </button>
+        <header className="site-header" ref={headerRef}>
+            <div className="site-shell">
+                <a href="/" className="site-header__mark" aria-label="Pamimo Akinjide, home page">
+                    <PAMark variant="small" />
+                </a>
+                <button
+                    ref={buttonRef}
+                    type="button"
+                    className="menu-toggle"
+                    aria-expanded={open}
+                    aria-controls="tm-nav"
+                    onClick={() => setOpen((o) => !o)}
+                >
+                    <span className="menu-toggle__label">{open ? 'Close' : 'Chapters'}</span>
+                    <svg className="menu-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path className="menu-toggle__line menu-toggle__line--top" d="M3.5 6.5 C9 5.8 15 6.4 20.5 6" />
+                        <path className="menu-toggle__line menu-toggle__line--mid" d="M3 12.2 C9 11.6 15 12.5 21 11.9" />
+                        <path className="menu-toggle__line menu-toggle__line--bot" d="M3.5 17.8 C9 17.3 15 18.1 20.5 17.6" />
+                    </svg>
+                </button>
+                <nav id="tm-nav" ref={navRef} className="site-nav" aria-label="Chapters" data-open={open ? '' : undefined}>
+                    <ul>
+                        {items.map((item) => (
+                            <li key={item.id}>
+                                <a
+                                    href={`#${item.id}`}
+                                    aria-current={current === item.id ? 'location' : undefined}
+                                    onClick={() => setOpen(false)}
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+                <button type="button" className="site-header__mode" onClick={() => { setOpen(false); onToggle(); }} aria-pressed={brief}>
+                    {brief ? 'Full essay' : 'The brief'}
+                </button>
+            </div>
+        </header>
     );
 }
 

@@ -3,24 +3,27 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px dashed var(--tm-rule);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--tm-rule);
 }
 
 .mini > div {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.15rem;
 }
 
 .miniNum {
-    font-family: var(--tm-font-mono);
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.1;
 }
 
 .miniLab {
-    font-size: 0.8rem;
+    font-size: 0.92rem;
+    font-style: italic;
     color: var(--tm-muted);
 }
 
@@ -33,9 +36,10 @@
 }
 
 .sliderVal {
-    font-family: var(--tm-font-mono);
-    font-size: 2rem;
-    font-weight: 700;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--step-3);
+    font-weight: 600;
     color: var(--tm-navy);
 }
 
@@ -50,21 +54,17 @@
     top: 0;
     bottom: 1.3rem;
     background: var(--tm-navy-soft);
-    border-left: 1px dashed var(--tm-navy);
-    border-right: 1px dashed var(--tm-navy);
     pointer-events: none;
 }
 
 .bandMark span {
     position: absolute;
-    top: 0.15rem;
+    top: 0.1rem;
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
-    font-family: var(--tm-font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-style: italic;
+    font-size: 0.82rem;
     color: var(--tm-navy);
 }
 
@@ -80,20 +80,24 @@
 .ends {
     display: flex;
     justify-content: space-between;
-    font-family: var(--tm-font-mono);
-    font-size: 0.7rem;
+    font-size: 0.85rem;
+    font-variant-numeric: lining-nums;
     color: var(--tm-muted);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 47.99rem) {
     .mini {
         grid-template-columns: 1fr;
-        gap: 0.6rem;
+        gap: 0.5rem;
     }
 
     .mini > div {
         flex-direction: row;
         align-items: baseline;
         gap: 0.6rem;
+    }
+
+    .miniNum {
+        font-size: var(--step-1);
     }
 }

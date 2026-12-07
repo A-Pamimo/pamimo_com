@@ -1,8 +1,13 @@
+/* The personal ledger: questions on the left, the result on the right on wide screens */
+
 .calc {
+    width: var(--tm-wide);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 3rem;
     align-items: start;
+    border-top: 1px solid var(--tm-ink);
+    padding-top: 1.75rem;
 }
 
 .steps {
@@ -12,21 +17,18 @@
 
 .step {
     display: grid;
-    grid-template-columns: 2.4rem 1fr;
-    gap: 1rem;
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.75rem;
     animation: rise 250ms ease-out;
 }
 
 .stepNum {
-    width: 2.4rem;
-    height: 2.4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--tm-ink);
-    color: var(--tm-bg);
-    font-family: var(--tm-font-mono);
-    font-weight: 700;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums;
+    font-weight: 600;
+    font-size: var(--step-1);
+    line-height: 1.2;
+    color: var(--ribbon);
 }
 
 .stepBody {
@@ -35,10 +37,11 @@
 
 .stepTitle {
     display: block;
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
+    font-family: var(--tm-display);
+    font-size: var(--step-0);
+    font-weight: 600;
     line-height: 1.35;
+    margin-bottom: 0.7rem;
 }
 
 .pair {
@@ -48,23 +51,25 @@
 .yearRow {
     display: flex;
     align-items: stretch;
-    border: var(--tm-border);
     width: fit-content;
+    border: 1px solid var(--tm-rule);
+    border-radius: 2px;
     background: var(--tm-card);
 }
 
 .yearInput {
-    font-family: var(--tm-font-mono);
-    font-size: 2rem;
-    font-weight: 700;
-    width: 6.5rem;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--step-2);
+    font-weight: 600;
+    width: 6rem;
     text-align: center;
     border: none;
-    border-left: var(--tm-border-thin);
-    border-right: var(--tm-border-thin);
+    border-left: 1px solid var(--tm-rule);
+    border-right: 1px solid var(--tm-rule);
     background: transparent;
     color: var(--tm-ink);
-    padding: 0.3rem 0;
+    padding: 0.25rem 0;
     -moz-appearance: textfield;
 }
 
@@ -75,9 +80,8 @@
 }
 
 .nudge {
-    width: 3rem;
-    font-size: 1.4rem;
-    font-weight: 700;
+    width: 2.75rem;
+    font-size: 1.3rem;
     background: transparent;
     color: var(--tm-ink);
     border: none;
@@ -85,69 +89,70 @@
 }
 
 .nudge:hover {
-    background: var(--tm-navy-soft);
+    background: var(--tm-rule);
 }
 
 .range {
     width: 100%;
-    margin-top: 1rem;
-    accent-color: var(--tm-navy);
+    margin-top: 0.9rem;
+    accent-color: var(--tm-ink);
     height: 28px;
 }
 
 .rangeEnds {
     display: flex;
     justify-content: space-between;
-    font-family: var(--tm-font-mono);
-    font-size: 0.7rem;
+    font-size: 0.85rem;
+    font-variant-numeric: lining-nums;
     color: var(--tm-muted);
 }
 
 .go {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.6rem;
     justify-items: start;
-    padding-left: 3.4rem;
+    padding-left: 2.5rem;
 }
 
 .privacy {
-    font-family: var(--tm-font-mono);
-    font-size: 0.68rem;
+    font-style: italic;
+    font-size: 0.9rem;
     color: var(--tm-muted);
-    margin: 0;
+    margin: 0 !important;
 }
 
 .result {
     position: sticky;
-    top: 6rem;
+    top: 5.5rem;
 }
 
 .placeholder {
-    border: 2px dashed var(--tm-rule);
+    border: 1px dashed var(--tm-rule);
+    border-radius: 2px;
     padding: 3rem 1.5rem;
     text-align: center;
     color: var(--tm-muted);
+    font-style: italic;
 }
 
 .placeholder p {
-    margin: 0.5rem 0 0;
+    margin: 0.5rem auto 0 !important;
 }
 
 .phNum {
-    font-family: var(--tm-font-mono);
-    font-size: 3.5rem;
-    font-weight: 700;
-    opacity: 0.35;
+    font-family: var(--tm-display);
+    font-style: normal;
+    font-size: var(--step-4);
+    font-weight: 600;
+    opacity: 0.4;
 }
 
 .card {
     background: var(--tm-card);
-    border: var(--tm-border);
-    box-shadow: var(--tm-shadow);
-    padding: 1.6rem;
+    border: 1px solid var(--tm-rule);
+    border-radius: 2px;
+    padding: 1.5rem;
     animation: rise 300ms ease-out;
-    font-size: 1rem;
-    line-height: 1.6;
 }
 
 .card p {
@@ -155,48 +160,47 @@
 }
 
 .cardLabel {
-    font-family: var(--tm-font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-style: italic;
+    font-size: 0.95rem;
     color: var(--tm-muted);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
 }
 
 .cardHead {
-    font-size: 1.7rem;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: var(--tm-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
     margin-bottom: 1rem;
 }
 
 .big {
-    font-family: var(--tm-font-mono);
-    font-size: clamp(2.8rem, 6vw, 4.2rem);
-    font-weight: 700;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: clamp(var(--step-4), 6vw, var(--step-5));
+    font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1;
     margin-bottom: 1rem;
 }
 
 .sub {
-    font-size: 0.95rem;
+    font-size: 1.02rem;
 }
 
 .levers {
     margin-top: 1.25rem;
     padding-top: 1.25rem;
-    border-top: 1px dashed var(--tm-rule);
+    border-top: 1px solid var(--tm-rule);
     display: grid;
     gap: 0.9rem;
 }
 
 .leversHead {
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 0.02em;
+    font-family: var(--tm-display);
+    font-weight: 600;
+    font-size: var(--step-0);
 }
 
 .leverRow {
@@ -204,14 +208,15 @@
 }
 
 .altLine {
-    font-size: 1rem;
-    line-height: 1.55;
-    background: var(--tm-navy-soft);
-    padding: 0.75rem 0.9rem;
+    line-height: 1.5;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--tm-rule);
 }
 
 .altLine strong {
-    font-family: var(--tm-font-mono);
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 600;
 }
 
 .cardFoot {
@@ -224,7 +229,7 @@
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(4px);
     }
 
     to {
@@ -233,26 +238,37 @@
     }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 63.99rem) {
     .calc {
+        width: 100%;
         grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 
     .result {
         position: static;
     }
-
-    .go {
-        padding-left: 0;
-    }
 }
 
-@media (max-width: 420px) {
-    .pair {
-        grid-template-columns: 1fr;
+@media (max-width: 47.99rem) {
+    .go {
+        padding-left: 0;
     }
 
     .card {
         padding: 1.2rem;
+    }
+}
+
+@media (max-width: 26rem) {
+    .pair {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .step,
+    .card {
+        animation: none;
     }
 }

@@ -1,78 +1,80 @@
-/* Scoped theme for "Two Million More". Same family as The Grocery Gap
-   (cream, ink, hard borders), with research navy and maroon in place of orange. */
-.tm-theme {
-    --tm-bg: #F2F0E9;
-    --tm-ink: #121212;
-    --tm-card: #FFFFFF;
-    --tm-muted: #5c5c5c;
-    --tm-rule: rgba(18, 18, 18, 0.14);
+/*
+ * "Two Million More" in the home page's design language.
+ * Sits on the same element as .site (app/site.css), so it inherits the clock
+ * palette (--bg, --ink, --mute, --rule, --field), Bricolage Grotesque headings
+ * and Source Serif body text. The --tm-* names below map the essay's components
+ * onto those tokens. Only the data colours are fixed: research navy for gains
+ * and the actual path, maroon for losses, with lighter steps on dark tones.
+ */
 
-    /* Data colours: navy for gains and the actual path, maroon for losses */
+.tm-theme {
+    --tm-bg: var(--bg);
+    --tm-ink: var(--ink);
+    --tm-card: var(--field);
+    --tm-muted: var(--mute);
+    --tm-rule: var(--rule);
+
     --tm-navy: #1f3a68;
     --tm-maroon: #8c1c2b;
-    --tm-grey: #6b6b6b;
-    --tm-light: #c9c6bc;
-    --tm-navy-soft: rgba(31, 58, 104, 0.10);
-    --tm-maroon-soft: rgba(140, 28, 43, 0.08);
+    --tm-grey: var(--mute);
+    --tm-navy-soft: color-mix(in srgb, var(--tm-navy) 9%, transparent);
+    --tm-maroon-soft: color-mix(in srgb, var(--tm-maroon) 9%, transparent);
 
-    --tm-font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
-    --tm-font-mono: var(--font-mono), ui-monospace, monospace;
+    --tm-display: var(--display);
+    --tm-text: var(--text);
 
-    --tm-border: 2px solid var(--tm-ink);
-    --tm-border-thin: 1px solid var(--tm-ink);
-    --tm-shadow: 4px 4px 0 0 var(--tm-ink);
-    --tm-shadow-hover: 6px 6px 0 0 var(--tm-ink);
-    --tm-max: 1120px;
-    --tm-prose: 680px;
-
-    font-family: var(--tm-font-sans);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--tm-ink);
-    background-color: var(--tm-bg);
-    min-height: 100vh;
+    /* The wide measure for figures and the calculator, running into the right gutter */
+    --tm-wide: min(56rem, calc(100vw - var(--gutter-left) - 2.5rem));
 }
 
-html.dark .tm-theme,
-.dark .tm-theme {
-    --tm-bg: #1A1A1A;
-    --tm-ink: #F2F0E9;
-    --tm-card: #121212;
-    --tm-muted: #a8a59c;
-    --tm-rule: rgba(242, 240, 233, 0.16);
-
-    --tm-navy: #8db1ee;
-    --tm-maroon: #ee8590;
-    --tm-grey: #7d7d7d;
-    --tm-light: #4a4a4a;
-    --tm-navy-soft: rgba(141, 177, 238, 0.14);
-    --tm-maroon-soft: rgba(238, 133, 144, 0.12);
-
-    --tm-shadow: 4px 4px 0 0 rgba(242, 240, 233, 0.3);
-    --tm-shadow-hover: 6px 6px 0 0 rgba(242, 240, 233, 0.3);
+:root[data-tone='dark'] .tm-theme {
+    --tm-navy: #93b5ec;
+    --tm-maroon: #ef8d97;
 }
 
-.tm-theme h1,
-.tm-theme h2,
-.tm-theme h3,
-.tm-theme h4 {
-    font-family: var(--tm-font-sans);
-    color: var(--tm-ink);
-    margin: 0;
+/* Figures and other numbers read better as lining, even-width digits */
+.tm-theme .tm-num {
+    font-family: var(--display);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.01em;
 }
 
-.tm-theme a {
+/* Zero specificity, so each component's own button styles win */
+:where(.tm-theme) button {
+    font: inherit;
     color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
 }
 
-.tm-theme a:hover {
-    color: var(--tm-navy);
+/* The essay's own nav sits where the home page's chapter links sit */
+.tm-theme .site-header__mode {
+    flex: none;
+    font-family: var(--display);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--link);
+    background: none;
+    border: 0;
+    padding: 0.4rem 0;
+    cursor: pointer;
+    text-decoration-line: underline;
+    text-decoration-color: var(--ribbon);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
 }
 
-.tm-theme ::selection {
-    background: var(--tm-navy);
-    color: #fff;
+.tm-theme .site-header__mode:hover {
+    text-decoration-thickness: 2.5px;
+}
+
+@media (max-width: 47.99rem) {
+    .tm-theme .site-header__mode {
+        margin-left: auto;
+    }
+}
+
+/* No ribbon here, so phones get an even margin on both sides */
+@media (max-width: 63.99rem) {
+    .tm-theme main.site-shell {
+        padding-right: 1.25rem;
+    }
 }

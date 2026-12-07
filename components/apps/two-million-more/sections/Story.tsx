@@ -20,7 +20,6 @@ export function Surge() {
         <section id="tm-surge" className={s.section} aria-labelledby="tm-surge-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>01 · The surge</div>
                     <h2 id="tm-surge-h" className={s.title}>Two million more people</h2>
                 </div>
                 <div className={s.prose}>
@@ -94,7 +93,6 @@ export function Rents() {
         <section id="tm-rents" className={s.section} aria-labelledby="tm-rents-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>02 · Housing</div>
                     <h2 id="tm-rents-h" className={s.title}>Rents took the hit</h2>
                 </div>
                 <div className={s.prose}>
@@ -161,7 +159,6 @@ export function Winners() {
         <section id="tm-winners" className={s.section} aria-labelledby="tm-winners-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>03 · Distribution</div>
                     <h2 id="tm-winners-h" className={s.title}>Who gained and who lost</h2>
                 </div>
                 <div className={s.twoCol}>

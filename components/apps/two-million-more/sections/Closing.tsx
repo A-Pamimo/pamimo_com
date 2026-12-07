@@ -9,7 +9,6 @@ export function LeftOut() {
         <section id="tm-leftout" className={s.section} aria-labelledby="tm-leftout-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>07 · The other side</div>
                     <h2 id="tm-leftout-h" className={s.title}>What the slower path leaves out</h2>
                 </div>
                 <div className={s.prose}>
@@ -82,10 +81,9 @@ export function LeftOut() {
 
 export function Trust() {
     return (
-        <section className={s.section} aria-labelledby="tm-trust-h">
+        <section id="tm-trust" className={s.section} aria-labelledby="tm-trust-h">
             <div className={s.inner}>
                 <div className={s.header}>
-                    <div className={s.eyebrow}>08 · Confidence</div>
                     <h2 id="tm-trust-h" className={s.title}>How far to trust this</h2>
                 </div>
                 <div className={s.twoCol}>
@@ -119,7 +117,7 @@ export function Trust() {
 export function Appendix() {
     const [open, setOpen] = useState(false);
     return (
-        <section className={c.appendix} aria-labelledby="tm-appendix-h">
+        <section id="tm-sources" className={c.appendix} aria-labelledby="tm-appendix-h">
             <div className={c.box}>
                 <button type="button" className={c.toggle} onClick={() => setOpen(!open)} aria-expanded={open} id="tm-appendix-h">
                     <span className={c.toggleIcon}>{open ? '−' : '+'}</span>

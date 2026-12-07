@@ -1,60 +1,40 @@
-/* Shared layout for every section of "Two Million More". */
+/* Shared pieces of "Two Million More", in the home page's quiet book style:
+   hairline rules, square corners, no shadows, serif text and grotesque headings. */
 
 .section {
-    padding: 6rem 1.5rem;
-    border-bottom: var(--tm-border);
-    background: var(--tm-bg);
-    color: var(--tm-ink);
+    margin-top: var(--gap);
+    scroll-margin-top: 5.5rem;
     position: relative;
 }
 
 .inner {
-    max-width: var(--tm-max);
-    margin: 0 auto;
+    position: relative;
 }
 
 .header {
-    max-width: var(--tm-prose);
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
 }
 
+/* A small running head above a chapter title */
 .eyebrow {
-    display: inline-block;
-    font-family: var(--tm-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: var(--tm-ink);
-    color: var(--tm-bg);
-    padding: 4px 8px;
-    margin-bottom: 1rem;
+    font-family: var(--tm-text);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--tm-muted);
+    margin-bottom: 0.4rem;
 }
 
 .title {
-    font-size: clamp(2rem, 4.2vw, 3.1rem);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem !important;
-}
-
-.prose {
-    max-width: var(--tm-prose);
-    font-size: 1.075rem;
-    line-height: 1.72;
+    /* Size and face come from .site h2 */
+    margin-bottom: 1.25rem;
 }
 
 .prose p {
-    margin: 0 0 1.15rem;
+    margin: 0 0 1rem;
 }
 
 .prose p:last-child {
     margin-bottom: 0;
-}
-
-.prose strong {
-    font-weight: 700;
 }
 
 .prose + .figure,
@@ -62,12 +42,25 @@
     margin-top: 2.5rem;
 }
 
-/* Figures sit in a card with the brutalist border and hard shadow */
+/* Figures run wider than the reading column on large screens */
+.figure,
+.wide {
+    width: var(--tm-wide);
+    max-width: none;
+}
+
+@media (max-width: 63.99rem) {
+    .figure,
+    .wide {
+        width: 100%;
+    }
+}
+
 .figure {
-    background: var(--tm-card);
-    border: var(--tm-border);
-    box-shadow: var(--tm-shadow);
-    padding: 1.5rem;
+    margin: 0;
+    padding: 1.5rem 0 1.25rem;
+    border-top: 1px solid var(--tm-ink);
+    border-bottom: 1px solid var(--tm-rule);
 }
 
 .figHead {
@@ -80,25 +73,30 @@
 }
 
 .figTitle {
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-family: var(--tm-display);
+    font-size: var(--step-0);
+    font-weight: 600;
     line-height: 1.3;
+    letter-spacing: -0.005em;
 }
 
 .figSub {
-    font-size: 0.85rem;
+    font-style: italic;
+    font-size: var(--step--1);
     color: var(--tm-muted);
-    margin-top: 0.2rem;
+    margin-top: 0.15rem;
+    line-height: 1.45;
 }
 
 .figNote {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
     color: var(--tm-muted);
     margin-top: 1rem;
-    line-height: 1.5;
+    max-width: 68ch;
 }
 
-/* Segmented buttons */
+/* Segmented choices: hairline frame, the chosen option filled with ink */
 .seg {
     display: inline-flex;
     flex-wrap: wrap;
@@ -106,173 +104,187 @@
 }
 
 .segBtn {
-    font-family: var(--tm-font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 0.55rem 0.8rem;
+    font-family: var(--tm-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
     background: transparent;
     color: var(--tm-ink);
-    border: var(--tm-border-thin);
+    border: 1px solid var(--tm-rule);
     margin: 0 -1px -1px 0;
+    border-radius: 0;
     cursor: pointer;
-    transition: background 120ms ease, color 120ms ease;
+    transition: background-color 160ms, color 160ms, border-color 160ms;
     min-height: 40px;
 }
 
 .segBtn:hover {
-    background: var(--tm-navy-soft);
+    border-color: var(--tm-muted);
+    position: relative;
 }
 
-.segBtn[aria-pressed="true"] {
+.segBtn[aria-pressed='true'] {
     background: var(--tm-ink);
+    border-color: var(--tm-ink);
     color: var(--tm-bg);
+    position: relative;
 }
 
-.segBtn:focus-visible,
-.bigBtn:focus-visible,
-.choice:focus-visible {
-    outline: 3px solid var(--tm-navy);
-    outline-offset: 2px;
+.segBtn:disabled {
+    cursor: default;
 }
 
 .controlLabel {
-    font-family: var(--tm-font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--tm-display);
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--tm-muted);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
 }
 
 .controls {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
 }
 
 .readout {
-    font-size: 1rem;
-    line-height: 1.55;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px dashed var(--tm-rule);
+    font-size: var(--step-0);
+    line-height: 1.5;
+    margin: 1.25rem 0 0;
+    max-width: 62ch;
 }
 
-/* Big call-to-action button, same hard-shadow language as the Grocery Gap */
+.readout strong {
+    font-family: var(--tm-display);
+    font-weight: 600;
+}
+
+/* The primary action, as on the home page's newsletter form */
 .bigBtn {
-    font-family: var(--tm-font-sans);
-    font-weight: 800;
+    font-family: var(--tm-display);
     font-size: 1rem;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    padding: 1rem 1.6rem;
-    background: var(--tm-ink);
+    font-weight: 600;
     color: var(--tm-bg);
-    border: var(--tm-border);
-    box-shadow: var(--tm-shadow);
+    background: var(--tm-ink);
+    border: 1px solid var(--tm-ink);
+    border-radius: 2px;
+    padding: 0.75rem 1.3rem;
     cursor: pointer;
-    transition: transform 100ms ease, box-shadow 100ms ease;
+    transition: opacity 200ms, transform 160ms;
 }
 
 .bigBtn:hover:not(:disabled) {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--tm-shadow-hover);
+    transform: translateY(-1px);
 }
 
 .bigBtn:disabled {
-    opacity: 0.35;
+    opacity: 0.4;
     cursor: not-allowed;
-    box-shadow: none;
 }
 
 .ghostBtn {
-    font-family: var(--tm-font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--tm-display);
+    font-size: 0.95rem;
+    font-weight: 600;
     background: none;
     border: none;
-    color: var(--tm-ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-color: var(--ribbon);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
     cursor: pointer;
-    padding: 0.5rem 0;
+    padding: 0.4rem 0;
 }
 
-/* Choice cards used by the guess and the calculator */
+.ghostBtn:hover {
+    text-decoration-thickness: 2.5px;
+}
+
+/* Answer cards for the guess and the calculator */
 .choices {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.6rem;
 }
 
 .choice {
     text-align: left;
     background: var(--tm-card);
     color: var(--tm-ink);
-    border: var(--tm-border);
-    padding: 1rem 1.1rem;
+    border: 1px solid var(--tm-rule);
+    border-radius: 2px;
+    padding: 0.8rem 1rem;
     cursor: pointer;
-    font-size: 1rem;
-    line-height: 1.4;
-    transition: transform 100ms ease, box-shadow 100ms ease, background 100ms ease;
+    font-family: var(--tm-text);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    transition: border-color 160ms, background-color 160ms, color 160ms;
 }
 
 .choice:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--tm-shadow);
+    border-color: var(--tm-muted);
 }
 
-.choice[aria-pressed="true"] {
+.choice[aria-pressed='true'] {
     background: var(--tm-ink);
+    border-color: var(--tm-ink);
     color: var(--tm-bg);
 }
 
 .choiceSub {
     display: block;
-    font-size: 0.82rem;
-    opacity: 0.7;
-    margin-top: 0.2rem;
+    font-style: italic;
+    font-size: 0.9rem;
+    opacity: 0.75;
+    margin-top: 0.15rem;
 }
 
-/* Stat cards */
+/* A row of figures divided by hairlines */
 .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    border-top: 1px solid var(--tm-ink);
+    border-bottom: 1px solid var(--tm-rule);
 }
 
 .stat {
-    background: var(--tm-card);
-    border: var(--tm-border-thin);
-    padding: 1.25rem;
+    padding: 1.1rem 1.25rem 1.1rem 0;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    text-align: left;
+    background: none;
+    border: 0;
+    color: var(--tm-ink);
+}
+
+.stat + .stat {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--tm-rule);
 }
 
 .statNumber {
-    font-family: var(--tm-font-mono);
-    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-    font-weight: 700;
+    font-family: var(--tm-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--step-3);
+    font-weight: 600;
     line-height: 1;
     letter-spacing: -0.02em;
 }
 
 .statLabel {
-    font-size: 0.9rem;
+    font-size: 0.98rem;
     line-height: 1.45;
 }
 
 .statSource {
-    font-family: var(--tm-font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-style: italic;
+    font-size: 0.85rem;
     color: var(--tm-muted);
     margin-top: auto;
-    padding-top: 0.5rem;
+    padding-top: 0.35rem;
 }
 
 .gain {
@@ -283,11 +295,17 @@
     color: var(--tm-maroon);
 }
 
+/* Two-column passages stack in the single reading column */
 .twoCol {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3rem;
-    align-items: start;
+    display: block;
+}
+
+.twoCol > * + * {
+    margin-top: 1rem;
+}
+
+.twoCol > .figure {
+    margin-top: 2.5rem;
 }
 
 .srOnly {
@@ -302,23 +320,19 @@
     border: 0;
 }
 
-@media (max-width: 860px) {
-    .section {
-        padding: 4rem 1.1rem;
-    }
-
+@media (max-width: 47.99rem) {
     .controls,
-    .stats,
-    .twoCol {
+    .stats {
         grid-template-columns: 1fr;
     }
 
-    .twoCol {
-        gap: 2rem;
+    .stat + .stat {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--tm-rule);
     }
 
-    .figure {
-        padding: 1rem;
-        box-shadow: 3px 3px 0 0 var(--tm-ink);
+    .controls {
+        gap: 1rem;
     }
 }
