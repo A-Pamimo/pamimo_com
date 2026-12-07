@@ -22,7 +22,10 @@ export function Hero({ brief, onBrief }: { brief: boolean; onBrief: () => void }
                     ? 'The short version of who paid for Canada\u2019s population surge'
                     : 'Why the cost of Canada\u2019s population surge fell on renters and the young, and what would have changed it'}
             </p>
-            <p className={o.byline}>Pamimo Akinjide, Toronto, December 2026</p>
+            <p className={o.byline}>
+                Pamimo Akinjide, Toronto, December 2026
+                <span data-thread-start aria-hidden="true" />
+            </p>
 
             {brief ? (
                 <p>
@@ -99,7 +102,8 @@ export function Guess() {
     const right = GROUPS.filter((g) => answers[g.key] === (ACTUAL[g.key] >= 0 ? 'ahead' : 'behind')).length;
 
     return (
-        <section className={s.section} aria-labelledby="tm-guess">
+        <section className={`${s.section} chapter`} aria-labelledby="tm-guess">
+            <span hidden data-shape="pinwheel" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-guess" className={s.title}>A guess before the evidence</h2>
@@ -168,7 +172,8 @@ export function Guess() {
 export function ExecutiveBrief() {
     const a = ACTUAL;
     return (
-        <section id="tm-findings" className={s.section} aria-labelledby="tm-brief">
+        <section id="tm-findings" className={`${s.section} chapter`} aria-labelledby="tm-brief">
+            <span hidden data-shape="pinwheel" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <div className={s.eyebrow}>Five findings</div>

@@ -17,7 +17,9 @@ export function Surge() {
     ];
     const gap = DATA.headline.gap_2026_millions;
     return (
-        <section id="tm-surge" className={s.section} aria-labelledby="tm-surge-h">
+        <section id="tm-surge" className={`${s.section} chapter`} aria-labelledby="tm-surge-h">
+            <span hidden data-shape="boat" />
+            <span hidden data-finding data-value={`${DATA.headline.gap_2026_millions.toFixed(1)} million`} data-caption="more people by 2026" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-surge-h" className={s.title}>The surge</h2>
@@ -96,7 +98,9 @@ export function Rents() {
         in_time: `With homes built in time, the gap peaks at ${peak.in_time.toFixed(1)} percent in 2024 and then fades.`,
     };
     return (
-        <section id="tm-rents" className={s.section} aria-labelledby="tm-rents-h">
+        <section id="tm-rents" className={`${s.section} chapter`} aria-labelledby="tm-rents-h">
+            <span hidden data-shape="house" />
+            <span hidden data-finding data-value={`+${DATA.headline.rent_2024.toFixed(1)}%`} data-caption="real rent in 2024" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-rents-h" className={s.title}>Rents</h2>
@@ -171,7 +175,9 @@ export function Rents() {
 export function Winners() {
     const bars = GROUPS.map((g) => ({ key: g.key, label: g.label, value: ACTUAL[g.key] }));
     return (
-        <section id="tm-winners" className={s.section} aria-labelledby="tm-winners-h">
+        <section id="tm-winners" className={`${s.section} chapter`} aria-labelledby="tm-winners-h">
+            <span hidden data-shape="scale" />
+            <span hidden data-finding data-value={money(ACTUAL['renters in 2015'])} data-caption="for each 2015 renter" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-winners-h" className={s.title}>Who paid</h2>

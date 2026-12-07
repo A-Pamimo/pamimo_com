@@ -72,9 +72,104 @@
     }
 }
 
-/* No ribbon here, so phones get an even margin on both sides */
+/* Without the moving thread (reduced motion, slow networks) phones get an even margin */
 @media (max-width: 63.99rem) {
-    .tm-theme main.site-shell {
+    :root[data-mode='simple'] .tm-theme main.site-shell {
         padding-right: 1.25rem;
+    }
+}
+
+/* --- The thread: the home page's line, joining the essay's findings ----------- */
+.tm-theme [data-thread-edge] {
+    width: var(--tm-wide);
+    height: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 63.99rem) {
+    .tm-theme [data-thread-edge] {
+        width: 100%;
+    }
+}
+
+.tm-theme [data-thread-start] {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 0.75em;
+    vertical-align: middle;
+}
+
+.tm-theme .tm-ring {
+    fill: var(--bg);
+    stroke: var(--ribbon);
+    stroke-width: 2.25;
+}
+
+.tm-theme .tm-pip {
+    fill: var(--ribbon);
+    stroke: var(--bg);
+    stroke-width: 2.5;
+}
+
+.tm-theme .tm-dot {
+    opacity: 0;
+    transition: opacity 360ms ease;
+}
+
+.tm-theme .tm-dot > circle {
+    transform: scale(0.2);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 300ms;
+}
+
+.tm-theme .tm-dot[data-on='1'] {
+    opacity: 1;
+}
+
+.tm-theme .tm-dot[data-on='1'] > circle {
+    transform: scale(1);
+}
+
+.tm-theme .tm-dot[data-kind='reader'] .tm-pip {
+    stroke-width: 3;
+}
+
+.tm-theme .tm-dot[data-tone='gain'] .tm-pip {
+    fill: var(--tm-navy);
+}
+
+.tm-theme .tm-dot[data-tone='loss'] .tm-pip {
+    fill: var(--tm-maroon);
+}
+
+.tm-theme .tm-label__value {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 15px;
+    font-variant-numeric: lining-nums tabular-nums;
+    fill: var(--ink);
+}
+
+.tm-theme .tm-dot[data-tone='gain'] .tm-label__value {
+    fill: var(--tm-navy);
+}
+
+.tm-theme .tm-dot[data-tone='loss'] .tm-label__value {
+    fill: var(--tm-maroon);
+}
+
+.tm-theme .tm-label__caption {
+    font-family: var(--text);
+    font-style: italic;
+    font-size: 12.5px;
+    fill: var(--mute);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tm-theme .tm-dot,
+    .tm-theme .tm-dot > circle {
+        transition: none;
     }
 }

@@ -56,7 +56,9 @@ export function Levers() {
     const bars = GROUPS.map((g) => ({ key: g.key, label: g.label, value: row[g.key], ghost: moved ? ACTUAL[g.key] : undefined }));
 
     return (
-        <section id="tm-levers" className={s.section} aria-labelledby="tm-levers-h">
+        <section id="tm-levers" className={`${s.section} chapter`} aria-labelledby="tm-levers-h">
+            <span hidden data-shape="helm" />
+            <span hidden data-finding data-value="4 of 4" data-caption="groups ahead, all levers" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-levers-h" className={s.title}>What could have changed it</h2>
@@ -143,7 +145,9 @@ export function Productivity() {
                 : `At ${pctLabel(g)}${inBand ? ', inside the research range' : ''}, younger Canadians are still ${money(young).slice(1)} behind and renters ${money(r['renters in 2015']).slice(1)} behind.`;
 
     return (
-        <section id="tm-productivity" className={s.section} aria-labelledby="tm-prod-h">
+        <section id="tm-productivity" className={`${s.section} chapter`} aria-labelledby="tm-prod-h">
+            <span hidden data-shape="lantern" />
+            <span hidden data-finding data-value="0.5%" data-caption="for the young to break even" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-prod-h" className={s.title}>Could productivity have made up the difference?</h2>

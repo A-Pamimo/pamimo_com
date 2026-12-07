@@ -21,7 +21,7 @@ import { motion, pathTracker, shortAngle } from '../../lib/motion';
  * between lines of text.
  */
 
-interface Geometry {
+export interface Geometry {
     d: string;
     width: number;
     height: number;
@@ -33,9 +33,25 @@ interface Geometry {
     chapters: { top: number; bottom: number; shape: TravellerShape }[];
     /** Everything inked on the page: lines of text, photos, code and controls */
     ink: Box[];
+    /** The drawn line's own points and the length along it to each one */
+    pts: { x: number; y: number }[];
+    cum: number[];
 }
 
-type Box = { x: number; y: number; w: number; h: number };
+export interface RibbonProps {
+    /** Where the line starts; the home page's PA tail by default */
+    startSelector?: string;
+    /** An element whose right edge the right gutter starts from (wide figures); the reading column by default */
+    edgeSelector?: string;
+    /** More elements to treat as ink and keep clear of, besides text, photos and controls */
+    extraInk?: string;
+    /** Marks drawn with the line, over it and under the paper */
+    overlay?: (geo: Geometry) => React.ReactNode;
+    /** Told the drawn length every time the line moves */
+    onTip?: (length: number) => void;
+}
+
+export type Box = { x: number; y: number; w: number; h: number };
 type Side = 'left' | 'right';
 
 /** Inked elements besides text: their boxes, padded for backgrounds */
@@ -188,7 +204,15 @@ const handDrawn = (
     return { d, pts: out };
 };
 
-const Ribbon: React.FC = () => {
+const Ribbon: React.FC<RibbonProps> = ({
+    startSelector = '[data-pa-tail-end]',
+    edgeSelector,
+    extraInk,
+    overlay,
+    onTip,
+}) => {
+    const onTipRef = useRef(onTip);
+    onTipRef.current = onTip;
     const svgRef = useRef<SVGSVGElement>(null);
     const pathRef = useRef<SVGPathElement>(null);
     const travellerRef = useRef<SVGGElement>(null);
@@ -227,11 +251,12 @@ const Ribbon: React.FC = () => {
         });
 
         const column = site.querySelector('.site-column');
-        const tailEnd = site.querySelector('[data-pa-tail-end]');
+        const tailEnd = site.querySelector(startSelector);
         const chapters = Array.from(site.querySelectorAll<HTMLElement>('.chapter'));
         if (!column || !tailEnd || chapters.length === 0) return;
 
-        const col = rel(column.getBoundingClientRect());
+        const edge = edgeSelector ? site.querySelector(edgeSelector) : null;
+        const col = rel((edge ?? column).getBoundingClientRect());
         const start = rel(tailEnd.getBoundingClientRect());
         const width = siteBox.width;
         const height = site.scrollHeight;
@@ -267,7 +292,7 @@ const Ribbon: React.FC = () => {
             range.selectNodeContents(n);
             for (const b of Array.from(range.getClientRects())) if (b.width > 0 && b.height > 0) ink.push(box(b, 0));
         }
-        column.querySelectorAll(INK).forEach(el => {
+        column.querySelectorAll(extraInk ? `${INK}, ${extraInk}` : INK).forEach(el => {
             if (mark?.contains(el)) return;
             for (const b of Array.from(el.getClientRects())) if (b.width > 0 && b.height > 0) ink.push(box(b, 2));
         });
@@ -459,8 +484,19 @@ const Ribbon: React.FC = () => {
             samples.push({ len, y: maxY });
         }
 
-        setGeo({ d: drawn.d, width, height, samples, total, col: { left: col.left, right: col.right }, chapters: chapterInfo, ink });
-    }, []);
+        setGeo({
+            d: drawn.d,
+            width,
+            height,
+            samples,
+            total,
+            col: { left: col.left, right: col.right },
+            chapters: chapterInfo,
+            ink,
+            pts: drawn.pts,
+            cum,
+        });
+    }, [startSelector, edgeSelector, extraInk]);
 
     /** Where the scroll says the line should reach, as a drawn length */
     const targetLength = useCallback((): number | null => {
@@ -519,6 +555,7 @@ const Ribbon: React.FC = () => {
             path.style.strokeDashoffset = String(g.total - now.len);
             const sample = g.samples[Math.min(g.samples.length - 1, Math.round((now.len / g.total) * SAMPLE_COUNT))];
             tipRef.current = { len: now.len, y: sample.y };
+            onTipRef.current?.(now.len);
             const trav = travellerRef.current;
             if (!trav) return;
             const pt = at(now.len / g.total);
@@ -696,6 +733,7 @@ const Ribbon: React.FC = () => {
                         strokeLinejoin="round"
                         style={{ strokeDasharray: geo.total, strokeDashoffset: geo.total }}
                     />
+                    {overlay?.(geo)}
                     {carry && (
                         <g ref={travellerRef} className="ribbon-traveller">
                             <Traveller shape={shape} compact={compact} />

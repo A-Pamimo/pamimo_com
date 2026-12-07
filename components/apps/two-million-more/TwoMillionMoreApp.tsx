@@ -43,6 +43,7 @@ export default function TwoMillionMoreApp() {
 
             <main className="site-shell" id="main-content">
                 <article className="site-column">
+                    <div data-thread-edge aria-hidden="true" />
                     <Hero brief={brief} onBrief={toggle} />
 
                     {brief ? (

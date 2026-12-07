@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import s from '../tm.module.css';
 import l from './ledger.module.css';
 import { MethodologyModal } from '../ui/Chrome';
+import { announceReader } from '../ui/Thread';
 import {
     ACTUAL, ARRIVALS_LABELS, ArrivalsKey, CAPITAL_LABELS, CapitalKey, GroupKey, HOUSING_LABELS, HousingKey,
     money, personal,
@@ -51,6 +52,14 @@ export default function Ledger() {
     const alt = ready && !newcomer ? personal(key, year, h, c, a) : null;
     const leversMoved = h !== 'none' || c !== 'as_was' || a !== 'as_was';
 
+    // Put the reader's own result on the thread that runs down the margin
+    const baseDollars = base?.dollars ?? 0;
+    const altDollars = leversMoved && alt ? alt.dollars : null;
+    useEffect(() => {
+        announceReader({ shown: shown && (newcomer || base !== null), newcomer, dollars: baseDollars, alt: altDollars });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [shown, newcomer, baseDollars, altDollars]);
+
     const reset = () => {
         setWhere(null); setBorn(null); setDegree(null); setShown(false);
         setH('none'); setC('as_was'); setA('as_was');
@@ -78,7 +87,9 @@ export default function Ledger() {
     };
 
     return (
-        <section id="tm-ledger" className={s.section} aria-labelledby="tm-ledger-h">
+        <section id="tm-ledger" className={`${s.section} chapter`} aria-labelledby="tm-ledger-h">
+            <span hidden data-shape="envelope" />
+            <span hidden data-finding data-kind="reader" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-ledger-h" className={s.title}>Where you land</h2>

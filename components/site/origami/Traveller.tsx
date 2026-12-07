@@ -9,7 +9,10 @@ import {
     helm,
     lantern,
     mortarboard,
+    paperHouse,
+    paperKey,
     paperPlane,
+    balance,
     pinwheel,
     rockingBoat,
     wristwatch,
@@ -36,7 +39,10 @@ export type TravellerShape =
     | 'mortarboard'
     | 'watch'
     | 'envelope'
-    | 'crane';
+    | 'crane'
+    | 'house'
+    | 'scale'
+    | 'key';
 
 const SHAPES: Record<TravellerShape, { model: Model; frames: number; still?: number }> = {
     plane: { model: paperPlane, frames: 0, still: 0 },
@@ -48,6 +54,10 @@ const SHAPES: Record<TravellerShape, { model: Model; frames: number; still?: num
     watch: { model: wristwatch, frames: 60 },
     envelope: { model: envelope, frames: 48 },
     crane: { model: foldingCrane, frames: 0, still: 1 },
+    // Shapes for the essay Two Million More
+    house: { model: paperHouse, frames: 48 },
+    scale: { model: balance, frames: 56 },
+    key: { model: paperKey, frames: 44 },
 };
 
 export const SIZE = 64;

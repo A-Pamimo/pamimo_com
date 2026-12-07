@@ -6,7 +6,9 @@ import c from './closing.module.css';
 
 export function LeftOut() {
     return (
-        <section id="tm-leftout" className={s.section} aria-labelledby="tm-leftout-h">
+        <section id="tm-leftout" className={`${s.section} chapter`} aria-labelledby="tm-leftout-h">
+            <span hidden data-shape="boat" />
+            <span hidden data-finding data-value="44.8%" data-caption="of nurse aides born abroad" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-leftout-h" className={s.title}>What the slower path leaves out</h2>
@@ -81,7 +83,9 @@ export function LeftOut() {
 
 export function Conclusion() {
     return (
-        <section id="tm-means" className={s.section} aria-labelledby="tm-means-h">
+        <section id="tm-means" className={`${s.section} chapter`} aria-labelledby="tm-means-h">
+            <span hidden data-shape="key" />
+            <span hidden data-finding data-kind="end" data-value="Homes, not numbers" data-caption="where the evidence leads" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-means-h" className={s.title}>What it means</h2>
@@ -122,7 +126,8 @@ export function Conclusion() {
 
 export function Trust() {
     return (
-        <section id="tm-trust" className={s.section} aria-labelledby="tm-trust-h">
+        <section id="tm-trust" className={`${s.section} chapter`} aria-labelledby="tm-trust-h">
+            <span hidden data-shape="mortarboard" />
             <div className={s.inner}>
                 <div className={s.header}>
                     <h2 id="tm-trust-h" className={s.title}>A note on method</h2>
@@ -158,7 +163,8 @@ export function Trust() {
 export function Appendix() {
     const [open, setOpen] = useState(false);
     return (
-        <section id="tm-sources" className={c.appendix} aria-labelledby="tm-appendix-h">
+        <section id="tm-sources" className={`${c.appendix} chapter`} aria-labelledby="tm-appendix-h">
+            <span hidden data-shape="watch" />
             <div className={c.box}>
                 <button type="button" className={c.toggle} onClick={() => setOpen(!open)} aria-expanded={open} id="tm-appendix-h">
                     <span className={c.toggleIcon}>{open ? '−' : '+'}</span>

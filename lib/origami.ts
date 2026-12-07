@@ -342,3 +342,96 @@ export const envelope: Model = {
     pitch: 0.28,
     scale: 0.74,
 };
+
+/* --- Shapes for the essay "Two Million More" ---------------------------------- */
+
+/** Rents: a paper house whose door swings open and shut */
+export const paperHouse: Model = {
+    pose: t => {
+        const z = 0.42;
+        const wall = 0.15;
+        const door = 1.15 * ease(Math.min(1, Math.max(0, 1.5 * Math.sin(t * TAU) - 0.2)));
+        const hingeA: V3 = [-0.16, -0.62, z + 0.01];
+        const hingeB: V3 = [-0.16, -0.12, z + 0.01];
+        const swing = (p: V3) => hinge(p, hingeA, hingeB, -door);
+        return [
+            // Front wall and gable
+            [[-0.62, -0.62, z], [0.62, -0.62, z], [0.62, wall, z], [-0.62, wall, z]],
+            [[-0.62, wall, z], [0.62, wall, z], [0, 0.72, z]],
+            // Side wall
+            [[0.62, -0.62, z], [0.62, -0.62, -z], [0.62, wall, -z], [0.62, wall, z]],
+            // Roof, two folded planes with a little eave
+            [[0, 0.72, z + 0.06], [0.74, 0.04, z + 0.06], [0.74, 0.04, -z - 0.06], [0, 0.72, -z - 0.06]],
+            [[0, 0.72, z + 0.06], [0, 0.72, -z - 0.06], [-0.74, 0.04, -z - 0.06], [-0.74, 0.04, z + 0.06]],
+            // Door, hinged on its left edge
+            [hingeA, swing([0.16, -0.62, z + 0.01]), swing([0.16, -0.12, z + 0.01]), hingeB],
+        ];
+    },
+    yaw: -0.45,
+    pitch: 0.22,
+    scale: 0.8,
+};
+
+/** Who paid: a balance, its beam tipping one way and back with the pans hanging level */
+export const balance: Model = {
+    pose: t => {
+        const tilt = 0.32 * Math.sin(t * TAU);
+        const pivot: V3 = [0, 0.62, 0];
+        const arm = 0.78;
+        const end = (s: number): V3 => [s * arm * Math.cos(tilt), pivot[1] + s * arm * Math.sin(tilt), 0];
+        const L = end(-1);
+        const R = end(1);
+        const pan = (e: V3): Facet[] => {
+            const y = e[1] - 0.5;
+            const a: V3 = [e[0] - 0.3, y, -0.2];
+            const b: V3 = [e[0] + 0.3, y, -0.2];
+            const c: V3 = [e[0] + 0.3, y, 0.2];
+            const d: V3 = [e[0] - 0.3, y, 0.2];
+            return [
+                [a, b, c, d],
+                [e, [e[0] - 0.25, y, 0], [e[0] + 0.25, y, 0]],
+            ];
+        };
+        const w = 0.035;
+        return [
+            // Base and post
+            [[-0.42, -0.78, -0.18], [0.42, -0.78, -0.18], [0.42, -0.78, 0.18], [-0.42, -0.78, 0.18]],
+            [[-w, -0.78, 0], [w, -0.78, 0], [w, pivot[1], 0], [-w, pivot[1], 0]],
+            // Beam
+            [[L[0], L[1] - w, 0], [R[0], R[1] - w, 0], [R[0], R[1] + w, 0], [L[0], L[1] + w, 0]],
+            ...pan(L),
+            ...pan(R),
+        ];
+    },
+    yaw: 0.2,
+    pitch: 0.3,
+    scale: 0.8,
+};
+
+/** What it means: a folded key turning a little in its lock */
+export const paperKey: Model = {
+    pose: t => {
+        const turnBy = 0.7 * Math.sin(t * TAU);
+        const axisA: V3 = [-1, 0, 0];
+        const axisB: V3 = [1, 0, 0];
+        const r = (p: V3) => hinge(p, axisA, axisB, turnBy);
+        const bow = Array.from({ length: 8 }, (_, i) => {
+            const a = (i * TAU) / 8 + Math.PI / 8;
+            return [-0.55 + Math.cos(a) * 0.36, Math.sin(a) * 0.36, 0] as V3;
+        });
+        const c: V3 = [-0.55, 0, 0.05];
+        const s = 0.07;
+        const facets: Facet[] = bow.map((p, i) => [c, p, bow[(i + 1) % 8]] as Facet);
+        facets.push(
+            // Shaft
+            [[-0.22, -s, 0], [0.92, -s, 0], [0.92, s, 0], [-0.22, s, 0]],
+            // Two teeth
+            [[0.52, -s, 0], [0.64, -s, 0], [0.64, -0.3, 0], [0.52, -0.3, 0]],
+            [[0.76, -s, 0], [0.9, -s, 0], [0.9, -0.24, 0], [0.76, -0.24, 0]],
+        );
+        return facets.map(f => f.map(r) as Facet);
+    },
+    yaw: 0.35,
+    pitch: 0.3,
+    scale: 0.86,
+};
